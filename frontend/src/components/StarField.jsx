@@ -51,7 +51,7 @@ export default function StarField() {
             />
 
             <span
-                className="absolute bottom-24 right-5 h-1.5 w-1.5 rounded-full bg-amber-200 animate-twinkle"
+                className="absolute bottom-27 right-5 h-1.5 w-1.5 rounded-full bg-amber-200 animate-twinkle"
                 style={{ animationDelay: "1.5s" }}
             />
 
