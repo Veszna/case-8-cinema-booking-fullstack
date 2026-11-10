@@ -1,0 +1,25 @@
+import './config/env.js';
+import express from 'express';
+import cors from 'cors';
+
+import connectDB from './config/db.js';
+import dbRouter from './routes/dbRouter.js';
+
+const PORT = process.env.APP_PORT || 3000;
+const app = express();
+
+app.use(express.json());
+app.use(cors());
+
+app.use(dbRouter);
+
+try {
+    await connectDB();
+} catch (err) {
+    console.error('Kunde inte ansluta till MongoDB:', err.message);
+    process.exit(1);
+}
+
+app.listen(PORT, () => {
+    console.log(`Servern körs på porten ${PORT}`);
+});
