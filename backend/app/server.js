@@ -4,11 +4,13 @@ import cors from 'cors';
 
 import connectDB from './config/db.js';
 import dbRouter from './routes/dbRouter.js';
+import movieRouter from './routes/movieRouter.js';
 
 const PORT = process.env.APP_PORT || 3000;
 const app = express();
 
 app.use(express.json());
+app.use('/api/movies', movieRouter);
 app.use(cors());
 
 app.use(dbRouter);
