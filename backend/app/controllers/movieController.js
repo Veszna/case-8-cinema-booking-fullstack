@@ -28,3 +28,15 @@ export async function getMovieById(req, res) {
     });
   }
 }
+
+export async function createMovie(req, res) {
+  try {
+    const newMovie = await Movie.create(req.body);
+
+    res.status(201).json(newMovie);
+  } catch (error) {
+    res.status(500).json({
+      message: 'Could not create movie.',
+    });
+  }
+}
