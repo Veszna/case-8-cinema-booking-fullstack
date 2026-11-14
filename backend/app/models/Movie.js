@@ -9,8 +9,9 @@ const movieSchema = new mongoose.Schema({
   originalTitle: {
     type: String,
   },
-  releaseDate: {
-    type: Date,
+  year: {
+    type: Number,
+    required: true,
   },
   director: {
     type: String,
