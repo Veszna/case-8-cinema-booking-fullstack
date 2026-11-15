@@ -44,3 +44,47 @@ export async function createShow(req, res) {
   }
 }
 
+
+export async function updateShow(req, res) {
+  try {
+    const updatedShow = await Show.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedShow) {
+      return res.status(404).json({
+        message: 'Show not found.',
+      });
+    }
+
+    res.status(200).json(updatedShow);
+  } catch (error) {
+    res.status(500).json({
+      message: 'Could not update show.',
+    });
+  }
+}
+
+
+export async function deleteShow(req, res) {
+  try {
+    const deletedShow = await Show.findByIdAndDelete(req.params.id);
+
+    if (!deletedShow) {
+      return res.status(404).json({
+        message: 'Show not found.',
+      });
+    }
+
+    res.status(200).json({
+      message: 'Show deleted successfully.',
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: 'Could not delete show.',
+    });
+  }
+}
+
