@@ -62,3 +62,23 @@ export async function updateMovie(req, res) {
     });
   }
 }
+
+export async function deleteMovie(req, res) {
+  try {
+    const deletedMovie = await Movie.findByIdAndDelete(req.params.id);
+
+    if (!deletedMovie) {
+      return res.status(404).json({
+        message: 'Movie not found.',
+      });
+    }
+
+    res.status(200).json({
+      message: 'Movie deleted successfully.',
+    });
+  } catch (error) {
+    res.status(500).json({
+      message: 'Could not delete movie.',
+    });
+  }
+}
