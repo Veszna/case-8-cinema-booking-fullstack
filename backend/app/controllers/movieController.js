@@ -40,3 +40,25 @@ export async function createMovie(req, res) {
     });
   }
 }
+
+export async function updateMovie(req, res) {
+  try {
+    const updatedMovie = await Movie.findByIdAndUpdate(
+      req.params.id,
+      req.body,
+      { new: true, runValidators: true }
+    );
+
+    if (!updatedMovie) {
+      return res.status(404).json({
+        message: 'Movie not found.',
+      });
+    }
+
+    res.status(200).json(updatedMovie);
+  } catch (error) {
+    res.status(500).json({
+      message: 'Could not update movie.',
+    });
+  }
+}
