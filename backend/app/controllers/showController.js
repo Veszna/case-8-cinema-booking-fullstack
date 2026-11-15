@@ -3,7 +3,7 @@ import Show from '../models/Show.js';
 
 export async function getAllShows(req, res) {
   try {
-    const shows = await Show.find();
+    const shows = await Show.find().populate('movie');
     res.json(shows);
   } catch (error) {
     res.status(500).json({
