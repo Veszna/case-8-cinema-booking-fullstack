@@ -88,3 +88,18 @@ export async function deleteShow(req, res) {
   }
 }
 
+
+export async function getShowsByMovie(req, res) {
+  try {
+    const shows = await Show.find({
+      movie: req.params.movieId,
+    }).populate('movie');
+
+    res.status(200).json(shows);
+  } catch (error) {
+    res.status(500).json({
+      message: 'Could not retrieve shows for movie.',
+    });
+  }
+}
+
