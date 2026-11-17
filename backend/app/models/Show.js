@@ -31,6 +31,8 @@ const showSchema = new mongoose.Schema({
     type: Number,
     required: true,
   },
+}, {
+  timestamps: true,
 });
 
 const Show = mongoose.model('Show', showSchema);
