@@ -1,0 +1,344 @@
+[
+    {
+        "id": 1,
+        "title": "Little Big Man",
+        "originalTitle": "Little Big Man",
+        "year": 1970,
+        "director": "Arthur Penn",
+        "durationMinutes": 139,
+        "genres": [
+            "Adventure",
+            "Drama",
+            "Comedy"
+        ],
+        "country": "USA",
+        "ageLimit": 15,
+        "description": "A 121-year-old man looks back on his extraordinary life in the American West, moving back and forth between white settlers and the Cheyenne nation.",
+        "posterUrl": "https://se.originalfilmart.com/cdn/shop/files/little_big_man_1970_intl_original_film_art_5000x.webp?v=1768333220",
+        "featured": false
+    },
+    {
+        "id": 2,
+        "title": "Of Mice and Men",
+        "originalTitle": "Of Mice and Men",
+        "year": 1992,
+        "director": "Gary Sinise",
+        "durationMinutes": 115,
+        "genres": [
+            "Drama"
+        ],
+        "country": "USA",
+        "ageLimit": 11,
+        "description": "Two migrant workers bound by a deep friendship travel across Depression-era California with a shared dream of one day owning their own farm.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 3,
+        "title": "Like Water for Chocolate",
+        "originalTitle": "Como agua para chocolate",
+        "year": 1992,
+        "director": "Alfonso Arau",
+        "durationMinutes": 105,
+        "genres": [
+            "Drama",
+            "Romance"
+        ],
+        "country": "Mexico",
+        "ageLimit": 15,
+        "description": "Forbidden to marry the man she loves, Tita channels all her emotions into her cooking, casting magical spells on everyone who tastes her dishes.",
+        "posterUrl": "https://example.com",
+        "featured": true
+    },
+    {
+        "id": 4,
+        "title": "The Painted Veil",
+        "originalTitle": "The Painted Veil",
+        "year": 2006,
+        "director": "John Curran",
+        "durationMinutes": 125,
+        "genres": [
+            "Drama",
+            "Romance"
+        ],
+        "country": "USA / China",
+        "ageLimit": 11,
+        "description": "An estranged British couple travels to a remote Chinese village during a cholera epidemic, where their troubled marriage slowly transforms into deep devotion.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 5,
+        "title": "The Road Home",
+        "originalTitle": "Wo de fu qin mu qin",
+        "year": 1999,
+        "director": "Zhang Yimou",
+        "durationMinutes": 89,
+        "genres": [
+            "Drama",
+            "Romance"
+        ],
+        "country": "China",
+        "ageLimit": 7,
+        "description": "A son returns to his rural Chinese village for his father's funeral and reflects on the quiet, enduring love story of his parents.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 6,
+        "title": "Head Full of Honey",
+        "originalTitle": "Honig im Kopf",
+        "year": 2014,
+        "director": "Til Schweiger",
+        "durationMinutes": 139,
+        "genres": [
+            "Drama",
+            "Comedy",
+            "Family"
+        ],
+        "country": "Germany",
+        "ageLimit": 7,
+        "description": "When grandfather Amadeus is diagnosed with Alzheimer's, his eleven-year-old granddaughter Tilda takes him on a heartwarming and unforgettable trip to Venice.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 7,
+        "title": "The Secret Garden",
+        "originalTitle": "The Secret Garden",
+        "year": 1993,
+        "director": "Agnieszka Holland",
+        "durationMinutes": 101,
+        "genres": [
+            "Family",
+            "Drama"
+        ],
+        "country": "United Kingdom",
+        "ageLimit": 7,
+        "description": "A young orphaned girl moves to her uncle's gloomy Yorkshire estate and discovers a locked, overgrown garden that brings new life to everyone around it.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 8,
+        "title": "The Hundred-Year-Old Man Who Climbed Out the Window and Disappeared",
+        "originalTitle": "Hundraåringen som klev ut genom fönstret och försvann",
+        "year": 2013,
+        "director": "Felix Herngren",
+        "durationMinutes": 114,
+        "genres": [
+            "Comedy",
+            "Adventure"
+        ],
+        "country": "Sweden",
+        "ageLimit": 11,
+        "description": "On his 100th birthday, Allan Karlsson escapes his nursing home and embarks on an absurd journey with a suitcase full of cash and criminals on his tail.",
+        "posterUrl": "https://example.com",
+        "featured": true
+    },
+    {
+        "id": 9,
+        "title": "A Man Called Ove",
+        "originalTitle": "En man som heter Ove",
+        "year": 2015,
+        "director": "Hannes Holm",
+        "durationMinutes": 116,
+        "genres": [
+            "Drama",
+            "Comedy"
+        ],
+        "country": "Sweden",
+        "ageLimit": 11,
+        "description": "The neighborhood's grumpiest and most rigid man has his solitary routine turned upside down when a lively young family moves in across the street.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 10,
+        "title": "Family Therapy",
+        "originalTitle": "Odrešitev za začetnike",
+        "year": 2024,
+        "director": "Sonja Prosenc",
+        "durationMinutes": 122,
+        "genres": [
+            "Drama",
+            "Comedy"
+        ],
+        "country": "Slovenia",
+        "ageLimit": 11,
+        "description": "A darkly comedic and visually striking satire about a seemingly perfect nouveau-riche family whose facade crumbles when a young stranger enters their glass house.",
+        "posterUrl": "https://example.com",
+        "featured": true
+    },
+    {
+        "id": 11,
+        "title": "My Last Year as a Loser",
+        "originalTitle": "Ne bom več luzerka",
+        "year": 2018,
+        "director": "Urša Menart",
+        "durationMinutes": 88,
+        "genres": [
+            "Drama",
+            "Comedy"
+        ],
+        "country": "Slovenia",
+        "ageLimit": 11,
+        "description": "Approaching thirty with no job or apartment of her own, an art history graduate tries to find her path while all her friends move abroad.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 12,
+        "title": "Chocolat",
+        "originalTitle": "Chocolat",
+        "year": 2000,
+        "director": "Lasse Hallström",
+        "durationMinutes": 121,
+        "genres": [
+            "Drama",
+            "Romance"
+        ],
+        "country": "United Kingdom / USA",
+        "ageLimit": 7,
+        "description": "A single mother and her daughter open a chocolaterie in a rigid French village, awakening the townspeople's hidden appetites for joy and connection.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 13,
+        "title": "Amélie",
+        "originalTitle": "Le Fabuleux Destin d'Amélie Poulain",
+        "year": 2001,
+        "director": "Jean-Pierre Jeunet",
+        "durationMinutes": 122,
+        "genres": [
+            "Comedy",
+            "Romance"
+        ],
+        "country": "France",
+        "ageLimit": 11,
+        "description": "A shy Parisian waitress secretly orchestrates small acts of kindness to improve the lives of those around her while searching for love herself.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 14,
+        "title": "Big Fish",
+        "originalTitle": "Big Fish",
+        "year": 2003,
+        "director": "Tim Burton",
+        "durationMinutes": 125,
+        "genres": [
+            "Adventure",
+            "Drama"
+        ],
+        "country": "USA",
+        "ageLimit": 11,
+        "description": "A son tries to separate fact from fiction in his dying father's colorful, larger-than-life tall tales in order to truly know him before it is too late.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 15,
+        "title": "My Neighbor Totoro",
+        "originalTitle": "Tonari no Totoro",
+        "year": 1988,
+        "director": "Hayao Miyazaki",
+        "durationMinutes": 86,
+        "genres": [
+            "Family",
+            "Adventure"
+        ],
+        "country": "Japan",
+        "ageLimit": 0,
+        "description": "Two young sisters move to the Japanese countryside with their father and discover that the nearby forest is inhabited by gentle, magical spirits.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 16,
+        "title": "The Farewell",
+        "originalTitle": "The Farewell",
+        "year": 2019,
+        "director": "Lulu Wang",
+        "durationMinutes": 100,
+        "genres": [
+            "Drama",
+            "Comedy"
+        ],
+        "country": "USA / China",
+        "ageLimit": 7,
+        "description": "A Chinese-American family stages a fake wedding in China as an excuse for everyone to gather and say goodbye to their terminally ill grandmother.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 17,
+        "title": "The Straight Story",
+        "originalTitle": "The Straight Story",
+        "year": 1999,
+        "director": "David Lynch",
+        "durationMinutes": 112,
+        "genres": [
+            "Drama",
+            "Adventure"
+        ],
+        "country": "USA",
+        "ageLimit": 7,
+        "description": "73-year-old Alvin Straight embarks on a 300-mile journey across the American Midwest on a vintage riding lawnmower to reconcile with his estranged, ailing brother.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 18,
+        "title": "CODA",
+        "originalTitle": "CODA",
+        "year": 2021,
+        "director": "Sian Heder",
+        "durationMinutes": 111,
+        "genres": [
+            "Drama",
+            "Family"
+        ],
+        "country": "USA",
+        "ageLimit": 11,
+        "description": "As the only hearing member of a deaf fishing family, seventeen-year-old Ruby is torn between helping her family's business and pursuing her passion for singing.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 19,
+        "title": "The Intouchables",
+        "originalTitle": "Intouchables",
+        "year": 2011,
+        "director": "Olivier Nakache, Éric Toledano",
+        "durationMinutes": 112,
+        "genres": [
+            "Drama",
+            "Comedy"
+        ],
+        "country": "France",
+        "ageLimit": 11,
+        "description": "After a paragliding accident leaves him a quadriplegic, a wealthy Parisian aristocrat hires a young man from the projects as his live-in caretaker, sparking an unlikely and joyful friendship.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    },
+    {
+        "id": 20,
+        "title": "The Secret Life of Walter Mitty",
+        "originalTitle": "The Secret Life of Walter Mitty",
+        "year": 2013,
+        "director": "Ben Stiller",
+        "durationMinutes": 114,
+        "genres": [
+            "Adventure",
+            "Comedy",
+            "Drama"
+        ],
+        "country": "USA",
+        "ageLimit": 7,
+        "description": "A shy daydreamer who works as a photo manager at Life magazine embarks on a real-life global adventure across Greenland, Iceland, and the Himalayas to track down a missing negative.",
+        "posterUrl": "https://example.com",
+        "featured": false
+    }
+]
