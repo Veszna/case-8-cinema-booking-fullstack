@@ -1,6 +1,8 @@
 import './config/env.js';
 import express from 'express';
 import cors from 'cors';
+import swaggerUi from 'swagger-ui-express';
+import openapiSpec from '../openapi.json' with { type: 'json' };
 
 import connectDB from './config/db.js';
 import dbRouter from './routes/dbRouter.js';
@@ -10,12 +12,14 @@ import bookingRouter from './routes/bookingRouter.js';
 
 const PORT = process.env.APP_PORT || 3000;
 const app = express();
+app.use(cors());
 
 app.use(express.json());
 app.use('/api/movies', movieRouter);
 app.use('/api/shows', showRouter);
 app.use('/api/bookings', bookingRouter);
-app.use(cors());
+
+app.use('/api-docs', swaggerUi.serve, swaggerUi.setup(openapiSpec));
 
 app.use(dbRouter);
 

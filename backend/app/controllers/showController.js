@@ -15,7 +15,7 @@ export async function getAllShows(req, res) {
 
 export async function getShowById(req, res) {
   try {
-    const show = await Show.findById(req.params.id);
+    const show = await Show.findById(req.params.id).populate('movie');
 
     if (!show) {
       return res.status(404).json({
@@ -35,8 +35,9 @@ export async function getShowById(req, res) {
 export async function createShow(req, res) {
   try {
     const newShow = await Show.create(req.body);
+    const populatedShow = await Show.findById(newShow._id).populate('movie');
 
-    res.status(201).json(newShow);
+    res.status(201).json(populatedShow);
   } catch (error) {
     res.status(500).json({
       message: 'Could not create show.',
@@ -51,7 +52,7 @@ export async function updateShow(req, res) {
       req.params.id,
       req.body,
       { new: true, runValidators: true }
-    );
+    ).populate('movie');
 
     if (!updatedShow) {
       return res.status(404).json({
@@ -102,4 +103,3 @@ export async function getShowsByMovie(req, res) {
     });
   }
 }
-

@@ -4,7 +4,13 @@ import Show from '../models/Show.js';
 // Hämta alla bokningar med deras visningar
 export const getAllBookings = async (req, res) => {
     try {
-        const bookings = await Booking.find().populate('show');
+        const bookings = await Booking.find().populate({
+            path: 'show',
+            populate: {
+                path: 'movie',
+            },
+        });
+        
         res.status(200).json(bookings);
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -14,7 +20,12 @@ export const getAllBookings = async (req, res) => {
 // Hämta en bokning med dess visning
 export const getBookingById = async (req, res) => {
     try {
-        const booking = await Booking.findById(req.params.id).populate('show');
+        const booking = await Booking.findById(req.params.id).populate({
+            path: 'show',
+            populate: {
+                path: 'movie',
+            },
+        });
 
         if (!booking) {
             return res.status(404).json({ message: 'Booking not found.' });
@@ -146,9 +157,16 @@ export const updateBooking = async (req, res) => {
 
         await booking.save();
 
+        const populatedBooking = await Booking.findById(booking._id).populate({
+            path: 'show',
+            populate: {
+                path: 'movie',
+            },
+        });
+
         res.status(200).json({
             message: 'Booking updated successfully.',
-            booking,
+            booking: populatedBooking,
         });
 
     } catch (error) {
@@ -266,9 +284,16 @@ export const createBooking = async (req, res) => {
             throw error;
         }
 
+        const populatedBooking = await Booking.findById(booking._id).populate({
+            path: 'show',
+            populate: {
+                path: 'movie',
+            },
+        });
+
         res.status(201).json({
             message: 'Booking created successfully.',
-            booking,
+            booking: populatedBooking,
         });
 
     } catch (error) {

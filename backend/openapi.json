@@ -1,0 +1,848 @@
+{
+    "openapi": "3.0.3",
+    "info": {
+        "title": "Cinema Booking API",
+        "version": "1.0.0",
+        "description": "API for the Cinema Booking application"
+    },
+    "paths": {
+        "/api/movies": {
+            "get": {
+                "summary": "Get all movies",
+                "description": "Retrieve all movies from the database.",
+                "tags": [
+                    "Movies"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A list of all movies.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Movie"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new movie",
+                "description": "Add a new movie to the database.",
+                "tags": [
+                    "Movies"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MovieInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Movie created successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Movie"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            }
+        },
+        "/api/movies/{id}": {
+            "get": {
+                "summary": "Get a movie by ID",
+                "description": "Retrieve a specific movie from the database.",
+                "tags": [
+                    "Movies"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the movie."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Movie found.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Movie"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Movie not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update a movie",
+                "description": "Update an existing movie in the database.",
+                "tags": [
+                    "Movies"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the movie."
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/MovieInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Movie updated successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Movie"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Movie not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete a movie",
+                "description": "Delete a movie from the database.",
+                "tags": [
+                    "Movies"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the movie."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Movie deleted successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Movie deleted successfully."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Movie not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            }
+        },
+        "/api/shows": {
+            "get": {
+                "summary": "Get all shows",
+                "description": "Retrieve all shows from the database.",
+                "tags": [
+                    "Shows"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A list of all shows.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Show"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            }
+        },
+        "/api/shows/{id}": {
+            "get": {
+                "summary": "Get a show by ID",
+                "description": "Retrieve a specific show from the database.",
+                "tags": [
+                    "Shows"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the show."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Show found.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Show"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Show not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new show",
+                "description": "Add a new show to the database.",
+                "tags": [
+                    "Shows"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ShowInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Show created successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Show"
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update a show",
+                "description": "Update an existing show in the database.",
+                "tags": [
+                    "Shows"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the show."
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ShowInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Show updated successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Show"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Show not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete a show",
+                "description": "Delete a show from the database.",
+                "tags": [
+                    "Shows"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the show."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Show deleted successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Show deleted successfully."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Show not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            }
+        },
+        "/api/bookings": {
+            "get": {
+                "summary": "Get all bookings",
+                "tags": [
+                    "Bookings"
+                ],
+                "responses": {
+                    "200": {
+                        "description": "List of all bookings.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Booking"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new booking",
+                "description": "Create a booking and reserve the selected seats.",
+                "tags": [
+                    "Bookings"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BookingInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Booking created successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BookingResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid booking data or one or more selected seats are not available."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            }
+        },
+        "/api/bookings/{id}": {
+            "get": {
+                "summary": "Get a booking by ID",
+                "description": "Retrieve a specific booking from the database.",
+                "tags": [
+                    "Bookings"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the booking."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Booking found.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Booking"
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Booking not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "put": {
+                "summary": "Update a booking",
+                "description": "Update the customer email or selected seats of an existing booking.",
+                "tags": [
+                    "Bookings"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the booking."
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/BookingUpdateInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Booking updated successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/BookingResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid booking data or one or more selected seats are not available."
+                    },
+                    "404": {
+                        "description": "Booking not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            },
+            "delete": {
+                "summary": "Delete a booking",
+                "description": "Delete a booking and release its reserved seats.",
+                "tags": [
+                    "Bookings"
+                ],
+                "parameters": [
+                    {
+                        "name": "id",
+                        "in": "path",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The MongoDB ID of the booking."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "Booking deleted successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "object",
+                                    "properties": {
+                                        "message": {
+                                            "type": "string",
+                                            "example": "Booking deleted successfully."
+                                        }
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "404": {
+                        "description": "Booking not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            }
+        }
+    },
+    "components": {
+        "schemas": {
+            "MovieInput": {
+                "type": "object",
+                "required": [
+                    "id",
+                    "title",
+                    "year",
+                    "durationMinutes"
+                ],
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "originalTitle": {
+                        "type": "string"
+                    },
+                    "year": {
+                        "type": "integer"
+                    },
+                    "director": {
+                        "type": "string"
+                    },
+                    "durationMinutes": {
+                        "type": "integer"
+                    },
+                    "genres": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "country": {
+                        "type": "string"
+                    },
+                    "ageLimit": {
+                        "type": "integer"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "posterUrl": {
+                        "type": "string"
+                    },
+                    "featured": {
+                        "type": "boolean"
+                    }
+                }
+            },
+            "Movie": {
+                "allOf": [
+                    {
+                        "$ref": "#/components/schemas/MovieInput"
+                    },
+                    {
+                        "type": "object",
+                        "required": [
+                            "_id",
+                            "createdAt",
+                            "updatedAt"
+                        ],
+                        "properties": {
+                            "_id": {
+                                "type": "string"
+                            },
+                            "createdAt": {
+                                "type": "string",
+                                "format": "date-time"
+                            },
+                            "updatedAt": {
+                                "type": "string",
+                                "format": "date-time"
+                            }
+                        }
+                    }
+                ]
+            },
+            "ShowInput": {
+                "type": "object",
+                "required": [
+                    "movie",
+                    "startTime",
+                    "endTime",
+                    "roomNumber",
+                    "pricePerSeat"
+                ],
+                "properties": {
+                    "movie": {
+                        "type": "string",
+                        "description": "The MongoDB ID of the movie."
+                    },
+                    "startTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "endTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "roomNumber": {
+                        "type": "integer"
+                    },
+                    "availableSeats": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "bookedSeats": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "pricePerSeat": {
+                        "type": "number"
+                    }
+                }
+            },
+            "Show": {
+                "type": "object",
+                "required": [
+                    "_id",
+                    "movie",
+                    "startTime",
+                    "endTime",
+                    "roomNumber",
+                    "pricePerSeat",
+                    "createdAt",
+                    "updatedAt"
+                ],
+                "properties": {
+                    "_id": {
+                        "type": "string"
+                    },
+                    "movie": {
+                        "$ref": "#/components/schemas/Movie"
+                    },
+                    "startTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "endTime": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "roomNumber": {
+                        "type": "integer"
+                    },
+                    "availableSeats": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "bookedSeats": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "pricePerSeat": {
+                        "type": "number"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "BookingInput": {
+                "type": "object",
+                "required": [
+                    "show",
+                    "customerEmail",
+                    "selectedSeats"
+                ],
+                "properties": {
+                    "show": {
+                        "type": "string",
+                        "description": "The MongoDB ID of the show."
+                    },
+                    "customerEmail": {
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "selectedSeats": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "BookingUpdateInput": {
+                "type": "object",
+                "required": [
+                    "customerEmail",
+                    "selectedSeats"
+                ],
+                "properties": {
+                    "customerEmail": {
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "selectedSeats": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    }
+                }
+            },
+            "Booking": {
+                "type": "object",
+                "required": [
+                    "_id",
+                    "show",
+                    "customerEmail",
+                    "selectedSeats",
+                    "totalPrice",
+                    "createdAt",
+                    "updatedAt"
+                ],
+                "properties": {
+                    "_id": {
+                        "type": "string"
+                    },
+                    "show": {
+                        "$ref": "#/components/schemas/Show"
+                    },
+                    "customerEmail": {
+                        "type": "string",
+                        "format": "email"
+                    },
+                    "selectedSeats": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        }
+                    },
+                    "totalPrice": {
+                        "type": "number"
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "BookingResponse": {
+                "type": "object",
+                "required": [
+                    "message",
+                    "booking"
+                ],
+                "properties": {
+                    "message": {
+                        "type": "string"
+                    },
+                    "booking": {
+                        "$ref": "#/components/schemas/Booking"
+                    }
+                }
+            }
+        }
+    }
+}
