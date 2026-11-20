@@ -14,7 +14,7 @@
         "country": "USA",
         "ageLimit": 15,
         "description": "A 121-year-old man looks back on his extraordinary life in the American West, moving back and forth between white settlers and the Cheyenne nation.",
-        "posterUrl": "https://se.originalfilmart.com/cdn/shop/files/little_big_man_1970_intl_original_film_art_5000x.webp?v=1768333220",
+        "posterUrl": "https://image.tmdb.org/t/p/original/iD04s4m5ITR8vjtnA5xIOD4BriX.jpg",
         "featured": false
     },
     {
@@ -30,7 +30,7 @@
         "country": "USA",
         "ageLimit": 11,
         "description": "Two migrant workers bound by a deep friendship travel across Depression-era California with a shared dream of one day owning their own farm.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/ApAGXal8CvRb4Q3qLPRIynRzyx5.jpg",
         "featured": false
     },
     {
@@ -47,7 +47,7 @@
         "country": "Mexico",
         "ageLimit": 15,
         "description": "Forbidden to marry the man she loves, Tita channels all her emotions into her cooking, casting magical spells on everyone who tastes her dishes.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/3nyyNe3dYha6salksDJgt8MkHg3.jpg",
         "featured": true
     },
     {
@@ -64,7 +64,7 @@
         "country": "USA / China",
         "ageLimit": 11,
         "description": "An estranged British couple travels to a remote Chinese village during a cholera epidemic, where their troubled marriage slowly transforms into deep devotion.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/aFmjbUOr5Vo5XxLMjgV2vN69kf6.jpg",
         "featured": false
     },
     {
@@ -81,25 +81,25 @@
         "country": "China",
         "ageLimit": 7,
         "description": "A son returns to his rural Chinese village for his father's funeral and reflects on the quiet, enduring love story of his parents.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/aKzKs9flpn7VmU6WsdmnausOK3E.jpg",
         "featured": false
     },
     {
         "id": 6,
         "title": "Head Full of Honey",
-        "originalTitle": "Honig im Kopf",
-        "year": 2014,
+        "originalTitle": "Head Full of Honey",
+        "year": 2018,
         "director": "Til Schweiger",
-        "durationMinutes": 139,
+        "durationMinutes": 127,
         "genres": [
             "Drama",
             "Comedy",
             "Family"
         ],
-        "country": "Germany",
-        "ageLimit": 7,
-        "description": "When grandfather Amadeus is diagnosed with Alzheimer's, his eleven-year-old granddaughter Tilda takes him on a heartwarming and unforgettable trip to Venice.",
-        "posterUrl": "https://example.com",
+        "country": "Germany / USA",
+        "ageLimit": 11,
+        "description": "When grandfather Amadeus is diagnosed with Alzheimer's, his young granddaughter Matilda takes him on a heartwarming and unforgettable road trip to Venice to revisit his cherished memories.",
+        "posterUrl": "https://image.tmdb.org/t/p/original/ozFatXRKefWqyZQJfiBenTizuqr.jpg",
         "featured": false
     },
     {
@@ -116,7 +116,7 @@
         "country": "United Kingdom",
         "ageLimit": 7,
         "description": "A young orphaned girl moves to her uncle's gloomy Yorkshire estate and discovers a locked, overgrown garden that brings new life to everyone around it.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/4QvQLpNMzprzjg4XwoDKjeqoYu0.jpg",
         "featured": false
     },
     {
@@ -133,7 +133,7 @@
         "country": "Sweden",
         "ageLimit": 11,
         "description": "On his 100th birthday, Allan Karlsson escapes his nursing home and embarks on an absurd journey with a suitcase full of cash and criminals on his tail.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/hVLf3lEGDXub74ni5LDdUvSUSBW.jpg",
         "featured": true
     },
     {
@@ -150,7 +150,7 @@
         "country": "Sweden",
         "ageLimit": 11,
         "description": "The neighborhood's grumpiest and most rigid man has his solitary routine turned upside down when a lively young family moves in across the street.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/eBTNWEvuBcCsLD7tTquWCc4em1f.jpg",
         "featured": false
     },
     {
@@ -167,7 +167,7 @@
         "country": "Slovenia",
         "ageLimit": 11,
         "description": "A darkly comedic and visually striking satire about a seemingly perfect nouveau-riche family whose facade crumbles when a young stranger enters their glass house.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/4bRT63snHtKUkBWi6Sh55aEOvBm.jpg",
         "featured": true
     },
     {
@@ -184,7 +184,7 @@
         "country": "Slovenia",
         "ageLimit": 11,
         "description": "Approaching thirty with no job or apartment of her own, an art history graduate tries to find her path while all her friends move abroad.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/8nhISUSpQtGErOVVc6qASdT949X.jpg",
         "featured": false
     },
     {
@@ -201,7 +201,7 @@
         "country": "United Kingdom / USA",
         "ageLimit": 7,
         "description": "A single mother and her daughter open a chocolaterie in a rigid French village, awakening the townspeople's hidden appetites for joy and connection.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/2WehPFFTcwaoZbOD8lgOb120ssb.jpg",
         "featured": false
     },
     {
@@ -218,7 +218,7 @@
         "country": "France",
         "ageLimit": 11,
         "description": "A shy Parisian waitress secretly orchestrates small acts of kindness to improve the lives of those around her while searching for love herself.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/xU7E72Bq8drUKtcW3xCwaC5EeBV.jpg",
         "featured": false
     },
     {
@@ -235,24 +235,25 @@
         "country": "USA",
         "ageLimit": 11,
         "description": "A son tries to separate fact from fiction in his dying father's colorful, larger-than-life tall tales in order to truly know him before it is too late.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/bK3sL2xH4TTntn41PjFTFacIjV5.jpg",
         "featured": false
     },
     {
         "id": 15,
-        "title": "My Neighbor Totoro",
-        "originalTitle": "Tonari no Totoro",
-        "year": 1988,
-        "director": "Hayao Miyazaki",
-        "durationMinutes": 86,
+        "title": "Hugo",
+        "originalTitle": "Hugo",
+        "year": 2011,
+        "director": "Martin Scorsese",
+        "durationMinutes": 126,
         "genres": [
             "Family",
-            "Adventure"
+            "Adventure",
+            "Drama"
         ],
-        "country": "Japan",
-        "ageLimit": 0,
-        "description": "Two young sisters move to the Japanese countryside with their father and discover that the nearby forest is inhabited by gentle, magical spirits.",
-        "posterUrl": "https://example.com",
+        "country": "USA",
+        "ageLimit": 7,
+        "description": "In 1930s Paris, an orphan boy who lives inside the walls of a bustling train station gets wrapped up in a magical mystery involving his late father and an eccentric toy shop owner.",
+        "posterUrl": "https://image.tmdb.org/t/p/original/oyyZGciN6MbPYfUL6zfzoRrAuBu.jpg",
         "featured": false
     },
     {
@@ -269,7 +270,7 @@
         "country": "USA / China",
         "ageLimit": 7,
         "description": "A Chinese-American family stages a fake wedding in China as an excuse for everyone to gather and say goodbye to their terminally ill grandmother.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/tGN9LrdfNUBRUHzebbwFsQGt0Nx.jpg",
         "featured": false
     },
     {
@@ -286,7 +287,7 @@
         "country": "USA",
         "ageLimit": 7,
         "description": "73-year-old Alvin Straight embarks on a 300-mile journey across the American Midwest on a vintage riding lawnmower to reconcile with his estranged, ailing brother.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/mXBwlvstfMCjN3B29wzXwn7Ye3d.jpg",
         "featured": false
     },
     {
@@ -303,7 +304,7 @@
         "country": "USA",
         "ageLimit": 11,
         "description": "As the only hearing member of a deaf fishing family, seventeen-year-old Ruby is torn between helping her family's business and pursuing her passion for singing.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/ttW5KsGtdaJfEhILRazMKeRDqj1.jpg",
         "featured": false
     },
     {
@@ -320,7 +321,7 @@
         "country": "France",
         "ageLimit": 11,
         "description": "After a paragliding accident leaves him a quadriplegic, a wealthy Parisian aristocrat hires a young man from the projects as his live-in caretaker, sparking an unlikely and joyful friendship.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/pvYUDqDoC3DZ5psF4vHoGvGmizB.jpg",
         "featured": false
     },
     {
@@ -338,7 +339,7 @@
         "country": "USA",
         "ageLimit": 7,
         "description": "A shy daydreamer who works as a photo manager at Life magazine embarks on a real-life global adventure across Greenland, Iceland, and the Himalayas to track down a missing negative.",
-        "posterUrl": "https://example.com",
+        "posterUrl": "https://image.tmdb.org/t/p/original/52ZqQxGt7Zg6GhQzdUdwhNFgSDz.jpg",
         "featured": false
     }
 ]

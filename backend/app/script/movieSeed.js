@@ -14,26 +14,30 @@ async function run() {
     // Anslut till databasen
     await connectDB();
 
-    // Hämta ID för filmer som redan finns i databasen
-    const existingMovies = await Movie.find(
-      { id: { $in: movies.map(movie => movie.id) } },
-      { id: 1 }
-    );
+    let added = 0;
+    let updated = 0;
+    let unchanged = 0;
 
-    const existingIds = existingMovies.map(movie => movie.id);
+     // Lägg till nya filmer och uppdatera befintliga
+    for (const movie of movies) {
+      const result = await Movie.updateOne(
+        { id: movie.id },
+        { $set: movie },
+        { upsert: true }
+      );
 
-    // Filtrera fram filmer som ännu inte finns
-    const newMovies = movies.filter(
-      movie => !existingIds.includes(movie.id)
-    );
-
-    // Lägg bara till de nya filmerna
-    if (newMovies.length === 0) {
-      console.log('No new movies to add.');
-    } else {
-      await Movie.insertMany(newMovies);
-      console.log(`${newMovies.length} movies added successfully.`);
+      if (result.upsertedCount > 0) {
+        added++;
+      } else if (result.modifiedCount > 0) {
+        updated++;
+      } else {
+        unchanged++;
+      }
     }
+
+    console.log(`${added} movies added.`);
+    console.log(`${updated} movies updated.`);
+    console.log(`${unchanged} movies unchanged.`);
 
   } catch (error) {
     console.error('Could not seed movies:', error);

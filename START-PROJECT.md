@@ -46,3 +46,40 @@ Vite visar en adress, vanligtvis:
 http://localhost:5173/
 
 Öppna adressen i webbläsaren. Nu ska biografens frontend visas.
+
+
+### Swagger / API-dokumentation
+
+Projektets API dokumenteras med OpenAPI 3.0.3.
+
+- Dokumentationsfil: `backend/openapi.json`
+- Swagger UI: http://localhost:3000/api-docs
+- Visas via paketet `swagger-ui-express`.
+- Dokumentationen omfattar CRUD-endpoints för Movies, Shows och Bookings.
+- Ändringar i `openapi.json` kan kräva manuell omstart av backend-servern eftersom filen ligger utanför Nodemons bevakade `app`-mapp.
+
+
+
+# När du stänger ner projektet
+Du har tre delar att stänga:
+1. Backend-servern (Nodemon).
+2. Frontend-servern (Vite).
+3. Docker-containrarna för MongoDB och Mongo Express.
+Gör så här:
+
+A. Stoppa backend och frontend
+
+I respektive terminal:
+
+- Tryck Ctrl + C.
+
+B. Stoppa Docker
+
+Öppna terminalen i backend och kör:
+`docker compose down`
+
+**Viktigt om databasen**
+
+När du kör `docker compose down` stoppas och tas containrarna bort, men den namngivna Docker-volymen `mongo-data` finns kvar. Databasinnehållet bevaras därför till nästa gång projektet startas.
+
+Använd inte `docker compose down -v`, eftersom det även tar bort databasvolymen.
