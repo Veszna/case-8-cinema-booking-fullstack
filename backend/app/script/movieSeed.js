@@ -18,17 +18,30 @@ async function run() {
     let updated = 0;
     let unchanged = 0;
 
-     // Lägg till nya filmer och uppdatera befintliga
+    // Jämför filmerna med innehållet i databasen
     for (const movie of movies) {
-      const result = await Movie.updateOne(
-        { id: movie.id },
-        { $set: movie },
-        { upsert: true }
+      const existingMovie = await Movie.findOne(
+        { id: movie.id }
+      ).lean();
+
+      // Om filmen inte finns, lägg till den
+      if (!existingMovie) {
+        await Movie.create(movie);
+        added++;
+        continue;
+      }
+
+      // Kontrollera om något filmfält har ändrats
+      const hasChanges = Object.keys(movie).some(
+        key => JSON.stringify(existingMovie[key]) !== JSON.stringify(movie[key])
       );
 
-      if (result.upsertedCount > 0) {
-        added++;
-      } else if (result.modifiedCount > 0) {
+      // Uppdatera bara om det finns ändringar
+      if (hasChanges) {
+        await Movie.updateOne(
+          { id: movie.id },
+          { $set: movie }
+        );
         updated++;
       } else {
         unchanged++;

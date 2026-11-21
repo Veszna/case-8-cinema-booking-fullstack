@@ -9,7 +9,7 @@ export default function HomePage() {
 
 
   useEffect(() => {
-    const url = "https://cinema-api.henrybergstrom.com/api/v1/movies";
+    const url = "http://localhost:3000/api/movies";
 
     fetch(url)
       .then((response) => {

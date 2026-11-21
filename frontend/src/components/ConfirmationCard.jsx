@@ -10,13 +10,13 @@ export default function ConfirmationCard({ booking, show, onClose }) {
         })}
       </p>
       <p className="mt-2 text-stone-300">
-        E-mail: {booking.email}
+        E-mail: {booking.customerEmail}
       </p>
       <p className="mt-2 text-stone-300">
-        Number of seats: {booking.seats.length}
+        Number of seats: {booking.selectedSeats.length}
       </p>
       <p className="mt-2 text-stone-300">
-        Seats: {booking.seats.join(", ")}
+        Seats: {booking.selectedSeats.join(", ")}
       </p>
       <p className="mt-2 text-lg font-semibold text-stone-100">
         Price: {booking.totalPrice} kr

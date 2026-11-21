@@ -3,7 +3,7 @@ import { useState, useEffect } from "react";
 import ShowCard from "../components/ShowCard.jsx";
 import Header from "../components/Header";
 
-const BASE_URL = "https://cinema-api.henrybergstrom.com/api/v1";
+const BASE_URL = "http://localhost:3000/api";
 
 async function request(path) {
   const response = await fetch(`${BASE_URL}${path}`);
@@ -102,7 +102,7 @@ export default function MovieDetailPage() {
           </p>
 
           <p className="mt-4 text-sm text-stone-400">
-            {movie.genre} · {movie.releaseDate.slice(0, 4)} · {movie.director} · {movie.duration} min
+            {movie.genres.join(", ")} · {movie.year} · {movie.director} · {movie.durationMinutes} min
           </p>
         </div>
       </section>

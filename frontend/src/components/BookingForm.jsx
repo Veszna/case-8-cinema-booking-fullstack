@@ -13,29 +13,27 @@ export default function BookingForm({ show, onBookingSuccess }) {
   function handleSubmit(event) {
     event.preventDefault();
 
-    const booking = {
-      bookingTime: new Date().toISOString(),
-      email: email,
+    const bookingData = {
       show: show._id,
-      seats: selectedSeats,
-      totalPrice: selectedSeats.length * show.pricePerSeat,
+      customerEmail: email,
+      selectedSeats: selectedSeats,
     };
 
-    fetch("https://cinema-api.henrybergstrom.com/api/v1/bookings", {
+    fetch("http://localhost:3000/api/bookings", {
       method: "POST",
       headers: {
         "Content-Type": "application/json",
       },
-      body: JSON.stringify(booking),
+      body: JSON.stringify(bookingData),
     })
       .then((response) => {
         if (!response.ok) {
-          throw new Error("Bokningen kunde inte genomföras.");
+          throw new Error("The booking could not be completed.");
         }
         return response.json();
       })
       .then((result) => {
-        setBooking(result);
+        setBooking(result.booking);
         setShowConfirmation(true);
         onBookingSuccess();
       })

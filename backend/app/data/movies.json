@@ -172,19 +172,19 @@
     },
     {
         "id": 11,
-        "title": "My Last Year as a Loser",
-        "originalTitle": "Ne bom več luzerka",
-        "year": 2018,
-        "director": "Urša Menart",
-        "durationMinutes": 88,
+        "title": "Orchestra",
+        "originalTitle": "Orkester",
+        "year": 2022,
+        "director": "Matevž Luzar",
+        "durationMinutes": 111,
         "genres": [
-            "Drama",
-            "Comedy"
+            "Comedy",
+            "Drama"
         ],
         "country": "Slovenia",
         "ageLimit": 11,
-        "description": "Approaching thirty with no job or apartment of her own, an art history graduate tries to find her path while all her friends move abroad.",
-        "posterUrl": "https://image.tmdb.org/t/p/original/8nhISUSpQtGErOVVc6qASdT949X.jpg",
+        "description": "A small-town Slovenian brass band travels by bus to a music festival in Austria, sparking a warm and humorous chain of events as band members, bus drivers, and families back home navigate relationships, secrets, and everyday escapism.",
+        "posterUrl": "https://image.tmdb.org/t/p/original/6oy6fAlHiT2wERIxoPR18pURn9B.jpg",
         "featured": false
     },
     {

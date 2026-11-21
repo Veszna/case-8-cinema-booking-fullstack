@@ -13,7 +13,7 @@ export default function MovieCard({ movie }) {
       <p className="mt-3 text-stone-300 text-sm leading-relaxed">
         {movie.description}</p>
       <p className="mt-4 mb-1 text-sm text-stone-400">
-        {movie.genre} · {movie.releaseDate.slice(0, 4)} · {movie.director} · {movie.duration} min
+        {movie.genres.join(", ")} · {movie.year} · {movie.director} · {movie.durationMinutes} min
       </p>
       <Link
         to={`/movies/${movie._id}`}
