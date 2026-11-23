@@ -9,7 +9,8 @@
         "genres": [
             "Adventure",
             "Drama",
-            "Comedy"
+            "Comedy",
+            "History"
         ],
         "country": "USA",
         "ageLimit": 15,
@@ -59,7 +60,8 @@
         "durationMinutes": 125,
         "genres": [
             "Drama",
-            "Romance"
+            "Romance",
+            "History"
         ],
         "country": "USA / China",
         "ageLimit": 11,
@@ -273,21 +275,21 @@
         "posterUrl": "https://image.tmdb.org/t/p/original/tGN9LrdfNUBRUHzebbwFsQGt0Nx.jpg",
         "featured": false
     },
-    {
+        {
         "id": 17,
-        "title": "The Straight Story",
-        "originalTitle": "The Straight Story",
-        "year": 1999,
-        "director": "David Lynch",
-        "durationMinutes": 112,
+        "title": "The Emigrants",
+        "originalTitle": "Utvandrarna",
+        "year": 2021,
+        "director": "Erik Poppe",
+        "durationMinutes": 148,
         "genres": [
             "Drama",
-            "Adventure"
+            "History"
         ],
-        "country": "USA",
-        "ageLimit": 7,
-        "description": "73-year-old Alvin Straight embarks on a 300-mile journey across the American Midwest on a vintage riding lawnmower to reconcile with his estranged, ailing brother.",
-        "posterUrl": "https://image.tmdb.org/t/p/original/mXBwlvstfMCjN3B29wzXwn7Ye3d.jpg",
+        "country": "Sweden",
+        "ageLimit": 11,
+        "description": "In mid-19th century Sweden, Kristina and Karl Oskar leave behind poverty and religious oppression in Småland, embarking on a perilous journey across the Atlantic in search of a better life for their family.",
+        "posterUrl": "https://image.tmdb.org/t/p/original/6q0n6r46sbdCTRdCmrJjgy6ggO9.jpg",
         "featured": false
     },
     {
@@ -326,20 +328,19 @@
     },
     {
         "id": 20,
-        "title": "The Secret Life of Walter Mitty",
-        "originalTitle": "The Secret Life of Walter Mitty",
-        "year": 2013,
-        "director": "Ben Stiller",
+        "title": "Mila/Marija",
+        "originalTitle": "Mila/Marija",
+        "year": 2026,
+        "director": "Andrina Mračnikar",
         "durationMinutes": 114,
         "genres": [
-            "Adventure",
-            "Comedy",
-            "Drama"
+            "Drama",
+            "History"
         ],
-        "country": "USA",
-        "ageLimit": 7,
-        "description": "A shy daydreamer who works as a photo manager at Life magazine embarks on a real-life global adventure across Greenland, Iceland, and the Himalayas to track down a missing negative.",
-        "posterUrl": "https://image.tmdb.org/t/p/original/52ZqQxGt7Zg6GhQzdUdwhNFgSDz.jpg",
-        "featured": false
+        "country": "Austria / Slovenia / Greece",
+        "ageLimit": 15,
+        "description": "In 1943 southern Austria, 19-year-old Carinthian Slovene Mila joins an armed resistance group fighting Nazi occupation from the forests, later facing a difficult choice between adaptation and resistance once peace returns.",
+        "posterUrl": "https://image.tmdb.org/t/p/original/msAyNQ7wURLR4ojcZ1QI9dvPbfs.jpg",
+        "featured": true
     }
 ]
