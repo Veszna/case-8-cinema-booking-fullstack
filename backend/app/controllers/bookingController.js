@@ -10,7 +10,7 @@ export const getAllBookings = async (req, res) => {
                 path: 'movie',
             },
         });
-        
+
         res.status(200).json(bookings);
     } catch (error) {
         res.status(500).json({ message: error.message });
@@ -61,7 +61,7 @@ export const updateBooking = async (req, res) => {
         // Hämta de nya uppgifterna
         const { customerEmail, selectedSeats } = req.body;
 
-        if (!Array.isArray(selectedSeats)) {
+        if (selectedSeats !== undefined && !Array.isArray(selectedSeats)) {
             return res.status(400).json({
                 message: 'Selected seats must be an array.',
             });
@@ -73,87 +73,92 @@ export const updateBooking = async (req, res) => {
             });
         }
 
-        if (selectedSeats.length === 0) {
-            return res.status(400).json({
-                message: 'Please select at least one seat.',
-            });
-        }
+        if (selectedSeats !== undefined) {
+            // Platskontroller och uppdateringar
 
-        // Kontrollera dubbletter
-        const uniqueSeats = new Set(selectedSeats);
+            // Kontrollera att minst en plats är vald
+            if (selectedSeats.length === 0) {
+                return res.status(400).json({
+                    message: 'Please select at least one seat.',
+                });
+            }
 
-        if (uniqueSeats.size !== selectedSeats.length) {
-            return res.status(400).json({
-                message: 'Duplicate seats are not allowed.',
-            });
-        }
+            // Kontrollera dubbletter
+            const uniqueSeats = new Set(selectedSeats);
 
-        // Jämför gamla och nya platser
-        const oldSeats = booking.selectedSeats;
+            if (uniqueSeats.size !== selectedSeats.length) {
+                return res.status(400).json({
+                    message: 'Duplicate seats are not allowed.',
+                });
+            }
 
-        const seatsToAdd = selectedSeats.filter(
-            seat => !oldSeats.includes(seat)
-        );
+            // Jämför gamla och nya platser
+            const oldSeats = booking.selectedSeats;
 
-        const seatsToRelease = oldSeats.filter(
-            seat => !selectedSeats.includes(seat)
-        );
-
-        // Kontrollera att de nya platserna är lediga
-        const allNewSeatsAvailable = seatsToAdd.every(
-            seat => show.availableSeats.includes(seat)
-        );
-
-        if (!allNewSeatsAvailable) {
-            return res.status(400).json({
-                message: 'One or more selected seats are not available.',
-            });
-        }
-
-        // Reservera de nya platserna
-        if (seatsToAdd.length > 0) {
-            const updatedShow = await Show.findOneAndUpdate(
-                {
-                    _id: booking.show,
-                    availableSeats: { $all: seatsToAdd },
-                },
-                {
-                    $pull: {
-                        availableSeats: { $in: seatsToAdd },
-                    },
-                    $addToSet: {
-                        bookedSeats: { $each: seatsToAdd },
-                    },
-                },
-                { new: true }
+            const seatsToAdd = selectedSeats.filter(
+                seat => !oldSeats.includes(seat)
             );
 
-            if (!updatedShow) {
+            const seatsToRelease = oldSeats.filter(
+                seat => !selectedSeats.includes(seat)
+            );
+
+            // Kontrollera att de nya platserna är lediga
+            const allNewSeatsAvailable = seatsToAdd.every(
+                seat => show.availableSeats.includes(seat)
+            );
+
+            if (!allNewSeatsAvailable) {
                 return res.status(400).json({
                     message: 'One or more selected seats are not available.',
                 });
             }
+
+            // Reservera de nya platserna
+            if (seatsToAdd.length > 0) {
+                const updatedShow = await Show.findOneAndUpdate(
+                    {
+                        _id: booking.show,
+                        availableSeats: { $all: seatsToAdd },
+                    },
+                    {
+                        $pull: {
+                            availableSeats: { $in: seatsToAdd },
+                        },
+                        $addToSet: {
+                            bookedSeats: { $each: seatsToAdd },
+                        },
+                    },
+                    { new: true }
+                );
+
+                if (!updatedShow) {
+                    return res.status(400).json({
+                        message: 'One or more selected seats are not available.',
+                    });
+                }
+            }
+
+            // Frigör de gamla platserna
+            if (seatsToRelease.length > 0) {
+                await Show.findByIdAndUpdate(booking.show, {
+                    $pull: {
+                        bookedSeats: { $in: seatsToRelease },
+                    },
+                    $addToSet: {
+                        availableSeats: { $each: seatsToRelease },
+                    },
+                });
+            }
         }
-
-        // Frigör de gamla platserna
-        if (seatsToRelease.length > 0) {
-            await Show.findByIdAndUpdate(booking.show, {
-                $pull: {
-                    bookedSeats: { $in: seatsToRelease },
-                },
-                $addToSet: {
-                    availableSeats: { $each: seatsToRelease },
-                },
-            });
-        }
-
-        // Beräkna det nya totalpriset
-        const totalPrice = selectedSeats.length * show.pricePerSeat;
-
+        
         // Uppdatera bokningen
         booking.customerEmail = customerEmail;
-        booking.selectedSeats = selectedSeats;
-        booking.totalPrice = totalPrice;
+
+        if (selectedSeats !== undefined) {
+            booking.selectedSeats = selectedSeats;
+            booking.totalPrice = selectedSeats.length * show.pricePerSeat;
+        }
 
         await booking.save();
 
