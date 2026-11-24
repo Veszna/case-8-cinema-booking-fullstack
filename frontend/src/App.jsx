@@ -8,6 +8,7 @@ import CinemaLayout from './components/CinemaLayout';
 import StaffLoginPage from './pages/staff/StaffLoginPage';
 import StaffDashboardPage from './pages/staff/StaffDashboardPage';
 import ProtectedRoute from './components/staff/ProtectedRoute';
+import StaffBookingsPage from './pages/staff/StaffBookingsPage';
 
 function App() {
   return (
@@ -32,8 +33,12 @@ function App() {
           <StaffDashboardPage />
         </ProtectedRoute>
       } />
+      <Route path="/staff/bookings" element={
+        <ProtectedRoute>
+          <StaffBookingsPage />
+        </ProtectedRoute>
+      } />
     </Routes>
-
   );
 }
 
