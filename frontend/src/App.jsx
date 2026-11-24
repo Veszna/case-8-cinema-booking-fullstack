@@ -9,6 +9,7 @@ import StaffLoginPage from './pages/staff/StaffLoginPage';
 import StaffDashboardPage from './pages/staff/StaffDashboardPage';
 import ProtectedRoute from './components/staff/ProtectedRoute';
 import StaffBookingsPage from './pages/staff/StaffBookingsPage';
+import StaffMoviesPage from './pages/staff/StaffMoviesPage';
 
 function App() {
   return (
@@ -27,7 +28,7 @@ function App() {
       } />
       {/* Staff pages */}
       <Route path="/staff/login" element={<StaffLoginPage />}
-       />
+      />
       <Route path="/staff" element={
         <ProtectedRoute>
           <StaffDashboardPage />
@@ -38,7 +39,13 @@ function App() {
           <StaffBookingsPage />
         </ProtectedRoute>
       } />
+      <Route path="/staff/movies" element={
+        <ProtectedRoute>
+          <StaffMoviesPage />
+        </ProtectedRoute>
+      } />
     </Routes>
+
   );
 }
 
