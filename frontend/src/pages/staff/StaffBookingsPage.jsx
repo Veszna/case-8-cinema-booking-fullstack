@@ -9,6 +9,8 @@ function StaffBookingsPage() {
     const [bookings, setBookings] = useState([]);
     const [error, setError] = useState('');
     const [loading, setLoading] = useState(true);
+    const [editingBookingId, setEditingBookingId] = useState(null);
+    const [editedEmail, setEditedEmail] = useState('');
 
     useEffect(() => {
         async function fetchBookings() {
@@ -68,6 +70,48 @@ function StaffBookingsPage() {
         }
     }
 
+    function handleEditBooking(booking) {
+        setEditingBookingId(booking._id);
+        setEditedEmail(booking.customerEmail);
+    }
+
+
+    async function handleSaveBooking(bookingId) {
+        try {
+            const response = await fetch(
+                `http://localhost:3000/api/bookings/${bookingId}`,
+                {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        Authorization: `Bearer ${user.token}`,
+                    },
+                    body: JSON.stringify({
+                        customerEmail: editedEmail,
+                    }),
+                }
+            );
+
+            if (!response.ok) {
+                const data = await response.json();
+                throw new Error(data.message || 'Could not update booking.');
+            }
+
+            const data = await response.json();
+
+            setBookings((previousBookings) =>
+                previousBookings.map((booking) =>
+                    booking._id === bookingId ? data.booking : booking
+                )
+            );
+
+            setEditingBookingId(null);
+            setEditedEmail('');
+        } catch (error) {
+            setError(error.message);
+        }
+    }
+
     return (
         <StaffLayout>
             <h2 className="mb-4 font-serif text-3xl text-amber-200">
@@ -100,9 +144,43 @@ function StaffBookingsPage() {
                                     {booking.show.movie.title}
                                 </h3>
 
-                                <p className="text-stone-300">
-                                    Customer: {booking.customerEmail}
-                                </p>
+                                {editingBookingId === booking._id ? (
+                                    <div className="mt-4">
+                                        <label className="mb-2 block text-sm text-stone-400">
+                                            Customer email
+                                        </label>
+
+                                        <input
+                                            type="email"
+                                            value={editedEmail}
+                                            onChange={(e) => setEditedEmail(e.target.value)}
+                                            className="w-full max-w-md border border-stone-700 bg-stone-950 px-3 py-2 text-stone-100"
+                                        />
+
+                                        <div className="mt-4 flex gap-3">
+                                            <button
+                                                onClick={() => handleSaveBooking(booking._id)}
+                                                className="border border-[#b6172c]/40 bg-[#b6172c]/20 px-4 py-2 text-sm text-stone-200 transition hover:border-[#b6172c]/60 hover:bg-[#b6172c]/30"
+                                            >
+                                                Save changes
+                                            </button>
+
+                                            <button
+                                                onClick={() => {
+                                                    setEditingBookingId(null);
+                                                    setEditedEmail('');
+                                                }}
+                                                className="border border-stone-700 bg-stone-900 px-4 py-2 text-sm text-stone-300 transition hover:bg-stone-800 hover:text-stone-100"
+                                            >
+                                                Cancel
+                                            </button>
+                                        </div>
+                                    </div>
+                                ) : (
+                                    <p className="text-stone-300">
+                                        Customer: {booking.customerEmail}
+                                    </p>
+                                )}
 
                                 <p className="mt-2 text-stone-300">
                                     Date: {new Date(booking.show.startTime).toLocaleString('sv-SE', {
@@ -125,6 +203,12 @@ function StaffBookingsPage() {
                                 <p className="mt-2 text-stone-300">
                                     Total price: {booking.totalPrice} kr
                                 </p>
+                                <button
+                                    onClick={() => handleEditBooking(booking)}
+                                    className="mr-3 mt-5 border border-amber-800 px-4 py-2 text-sm text-amber-200 hover:border-amber-400"
+                                >
+                                    Edit
+                                </button>
                                 <button
                                     onClick={() => handleDeleteBooking(booking._id)}
                                     className="mt-5 border border-red-900 px-4 py-2 text-sm text-red-300 hover:border-red-400 hover:text-red-200"
