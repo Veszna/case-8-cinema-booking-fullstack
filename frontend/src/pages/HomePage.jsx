@@ -19,7 +19,7 @@ export default function HomePage() {
 
         return response.json();
       })
-      .then((result) => {       
+      .then((result) => {
         setMovies(result);
       })
       .catch((error) => {
@@ -49,13 +49,22 @@ export default function HomePage() {
 
   return (
     <div className="bg-stone-950 text-stone-100 p-8 max-w-7xl mx-auto">
-      <h1 className="!font-limelight text-center text-6xl text-amber-400 tracking-wide md:text-left">
-        The Cinema
-      </h1>
+      <div className="relative">
+        <h1 className="!font-limelight text-center text-6xl text-amber-400 tracking-wide md:text-left">
+          The Cinema
+        </h1>
 
-      <p className="mt-2 text-center text-lg text-stone-300 md:text-left">
-        Discover our movies and book your seat.
-      </p>
+        <p className="mt-2 text-center text-lg text-stone-300 md:text-left">
+          Discover our movies and book your seat.
+        </p>
+
+        <a
+          href="/staff/login"
+          className="absolute right-0 top-0 text-xs text-stone-500 transition hover:text-amber-200"
+        >
+          Personal
+        </a>
+      </div>
 
       <MovieList movies={movies} />
     </div>
