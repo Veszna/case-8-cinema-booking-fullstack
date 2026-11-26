@@ -50,9 +50,17 @@ export default function HomePage() {
   return (
     <div className="bg-stone-950 text-stone-100 p-8 max-w-7xl mx-auto">
       <div className="relative">
-        <h1 className="!font-limelight text-center text-6xl text-amber-400 tracking-wide md:text-left">
-          The Cinema
-        </h1>
+        <div className="relative">
+          <h1 className="!font-limelight text-center text-6xl text-amber-400 tracking-wide md:text-left">
+            The Cinema
+          </h1>
+
+          <img
+            src="/images/cinema-logo-yellow.svg"
+            alt=""
+            className="hidden md:block absolute left-[calc(50%+13rem)] top-1/2 h-12 w-auto -translate-y-1/2 md:left-[calc(0%+26rem)]"
+          />
+        </div>
 
         <p className="mt-2 text-center text-lg text-stone-300 md:text-left">
           Discover our movies and book your seat.

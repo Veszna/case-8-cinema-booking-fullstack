@@ -13,7 +13,7 @@ function StaffLayout({ children }) {
         <div className="min-h-screen bg-stone-950 text-stone-100 md:flex">
 
             {/* Sidebar – desktop */}
-            <aside className="hidden w-60 shrink-0 border-r border-stone-800 md:flex md:flex-col">
+            <aside className="sticky top-0 hidden h-screen w-60 shrink-0 border-r border-stone-800 md:flex md:flex-col">
                 <div className="border-b border-stone-800 px-6 py-6">
                     <h1 className="font-serif text-2xl text-amber-200">
                         Cinema Staff
@@ -49,7 +49,14 @@ function StaffLayout({ children }) {
                     )}
                 </nav>
 
-                <div className="border-t border-stone-800 p-4">
+                <div className="mt-auto border-t border-stone-800 p-4 space-y-3">
+                    <Link
+                        to="/"
+                        className="block px-3 py-2 text-sm text-stone-400 hover:text-amber-200"
+                    >
+                        ← Till biografen
+                    </Link>
+
                     <button
                         onClick={handleLogout}
                         className="w-full border border-stone-700 px-4 py-2 text-sm text-stone-300 hover:border-amber-200 hover:text-amber-200"

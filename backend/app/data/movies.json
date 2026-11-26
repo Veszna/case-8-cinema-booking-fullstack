@@ -275,21 +275,21 @@
         "posterUrl": "https://image.tmdb.org/t/p/original/tGN9LrdfNUBRUHzebbwFsQGt0Nx.jpg",
         "featured": false
     },
-        {
+    {
         "id": 17,
-        "title": "The Emigrants",
-        "originalTitle": "Utvandrarna",
-        "year": 2021,
-        "director": "Erik Poppe",
-        "durationMinutes": 148,
+        "title": "Lion",
+        "originalTitle": "Lion",
+        "year": 2016,
+        "director": "Garth Davis",
+        "durationMinutes": 118,
         "genres": [
             "Drama",
-            "History"
+            "Adventure"
         ],
-        "country": "Sweden",
+        "country": "Australia / United Kingdom / USA",
         "ageLimit": 11,
-        "description": "In mid-19th century Sweden, Kristina and Karl Oskar leave behind poverty and religious oppression in Småland, embarking on a perilous journey across the Atlantic in search of a better life for their family.",
-        "posterUrl": "https://image.tmdb.org/t/p/original/6q0n6r46sbdCTRdCmrJjgy6ggO9.jpg",
+        "description": "Separated from his family on a train in India as a young boy and adopted by a loving couple in Australia, a grown man embarks on a decades-spanning, deeply emotional quest across continents to find his lost home and biological mother.",
+        "posterUrl": "https://image.tmdb.org/t/p/original/1CLKMH6Wz78Z92XU447rPbo5EVF.jpg",
         "featured": false
     },
     {
@@ -328,19 +328,20 @@
     },
     {
         "id": 20,
-        "title": "Mila/Marija",
-        "originalTitle": "Mila/Marija",
-        "year": 2026,
-        "director": "Andrina Mračnikar",
-        "durationMinutes": 114,
+        "title": "Hamnet",
+        "originalTitle": "Hamnet",
+        "year": 2025,
+        "director": "Chloé Zhao",
+        "durationMinutes": 125,
         "genres": [
             "Drama",
-            "History"
+            "History",
+            "Romance"
         ],
-        "country": "Austria / Slovenia / Greece",
-        "ageLimit": 15,
-        "description": "In 1943 southern Austria, 19-year-old Carinthian Slovene Mila joins an armed resistance group fighting Nazi occupation from the forests, later facing a difficult choice between adaptation and resistance once peace returns.",
-        "posterUrl": "https://image.tmdb.org/t/p/original/msAyNQ7wURLR4ojcZ1QI9dvPbfs.jpg",
+        "country": "United Kingdom / USA",
+        "ageLimit": 11,
+        "description": "In late-16th-century England, Agnes and her husband William Shakespeare build a passionate family life in Stratford-upon-Avon, facing profound grief and resilience after the loss of their young son—an experience that inspires the creation of Hamlet.",
+        "posterUrl": "https://image.tmdb.org/t/p/original/d8RLyN6jKA2Za7kNO4dY9zsEB7j.jpg",
         "featured": true
     }
 ]

@@ -1,4 +1,5 @@
 import { useState, useEffect } from 'react';
+import { Link } from 'react-router-dom';
 import { useAuth } from '../../context/AuthContext';
 import StaffLayout from '../../components/staff/StaffLayout';
 
@@ -107,6 +108,40 @@ function StaffDashboardPage() {
             </p>
           </div>
 
+        </div>
+
+        <div className="mt-12">
+          <h3 className="mb-5 font-serif text-2xl text-amber-200">
+            Quick access
+          </h3>
+
+          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
+
+            {user.role === 'admin' && (
+              <>
+                <Link
+                  to="/staff/movies"
+                  className="border border-stone-800 bg-stone-900 p-5 text-stone-300 transition hover:border-amber-200 hover:text-amber-200"
+                >
+                  Manage Movies →
+                </Link>
+
+                <Link
+                  to="/staff/shows"
+                  className="border border-stone-800 bg-stone-900 p-5 text-stone-300 transition hover:border-amber-200 hover:text-amber-200"
+                >
+                  Manage Shows →
+                </Link>
+              </>
+            )}
+
+            <Link
+              to="/staff/bookings"
+              className="border border-stone-800 bg-stone-900 p-5 text-stone-300 transition hover:border-amber-200 hover:text-amber-200"
+            >
+              View Bookings →
+            </Link>
+          </div>
         </div>
       </div>
     </StaffLayout >
