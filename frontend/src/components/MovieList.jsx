@@ -6,7 +6,7 @@ export default function MovieList({ movies }) {
   }
 
   return (
-    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+    <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {movies.map((movie) => (
         <MovieCard key={movie._id} movie={movie} />
       ))}

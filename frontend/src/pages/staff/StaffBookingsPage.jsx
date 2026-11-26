@@ -115,7 +115,7 @@ function StaffBookingsPage() {
     return (
         <StaffLayout>
             <h2 className="mb-4 font-serif text-3xl text-amber-200">
-                Staff Bookings
+                Manage Bookings
             </h2>
 
             {loading && <p className="text-stone-400">Loading bookings...</p>}

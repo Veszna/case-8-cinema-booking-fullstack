@@ -6,7 +6,8 @@ export default function HomePage() {
   const [movies, setMovies] = useState([]);
   const [isLoading, setIsLoading] = useState(true);
   const [errorMessage, setErrorMessage] = useState("");
-
+  const [selectedGenre, setSelectedGenre] = useState("All");
+  const [searchTerm, setSearchTerm] = useState("");
 
   useEffect(() => {
     const url = "http://localhost:3000/api/movies";
@@ -30,6 +31,17 @@ export default function HomePage() {
         setIsLoading(false);
       });
   }, []);
+
+  const filteredMovies = movies.filter((movie) => {
+    const matchesGenre =
+      selectedGenre === "All" ||
+      movie.genres.includes(selectedGenre);
+
+    const matchesSearch =
+      movie.title.toLowerCase().includes(searchTerm.toLowerCase());
+
+    return matchesGenre && matchesSearch;
+  });
 
   if (isLoading) {
     return (
@@ -70,11 +82,40 @@ export default function HomePage() {
           href="/staff/login"
           className="absolute right-0 top-0 text-xs text-stone-500 transition hover:text-amber-200"
         >
-          Personal
+          Staff login
         </a>
       </div>
 
-      <MovieList movies={movies} />
+      <div className="mb-5">
+        <input
+          type="text"
+          placeholder="Search movies..."
+          value={searchTerm}
+          onChange={(event) => setSearchTerm(event.target.value)}
+          className="w-full max-w-sm border border-stone-700 bg-stone-900 px-4 py-3 text-sm text-stone-100 outline-none transition placeholder:text-stone-500 focus:border-amber-200"
+        />
+      </div>
+
+      <div className="mb-8 flex flex-wrap gap-3">
+        {["All", "Adventure", "Drama", "Comedy", "History", "Romance", "Family"].map((genre) => (
+          <button
+            key={genre}
+            onClick={() => setSelectedGenre(genre)}
+            className={`border px-4 py-2 text-sm transition ${selectedGenre === genre
+              ? "border-amber-200 bg-amber-200 text-stone-950"
+              : "border-stone-700 text-stone-300 hover:border-amber-200 hover:text-amber-200"
+              }`}
+          >
+            {genre === "All" ? "All movies" : genre}
+          </button>
+        ))}
+      </div>
+
+      <p className="mb-4 text-sm text-stone-400">
+        {filteredMovies.length} movies found
+      </p>
+
+      <MovieList movies={filteredMovies} />
     </div>
   );
 }

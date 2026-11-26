@@ -54,7 +54,7 @@ function StaffLayout({ children }) {
                         to="/"
                         className="block px-3 py-2 text-sm text-stone-400 hover:text-amber-200"
                     >
-                        ← Till biografen
+                        ← To The Cinema
                     </Link>
 
                     <button
