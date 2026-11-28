@@ -135,7 +135,7 @@ function StaffShowsPage() {
 
     return (
         <StaffLayout>
-            <h2 className="mb-6 font-serif text-3xl text-amber-200">
+            <h2 className="mb-6 font-serif text-3xl text-amber-200 text-center md:text-left">
                 Manage Shows
             </h2>
 
@@ -143,7 +143,7 @@ function StaffShowsPage() {
                 <>
                     <button
                         onClick={() => setShowForm(!showForm)}
-                        className="mb-6 border border-amber-200 px-4 py-2 text-sm text-amber-200 hover:bg-amber-200 hover:text-stone-950"
+                        className="mx-auto mb-6 block border border-amber-200 px-4 py-2 text-sm text-amber-200 hover:bg-amber-200 hover:text-stone-950 md:mx-0"
                     >
                         {showForm ? 'Cancel' : 'Add Show'}
                     </button>
@@ -249,39 +249,83 @@ function StaffShowsPage() {
 
             {!loading && !error && (
                 <div className="space-y-4">
+                    <div className="hidden xl:grid xl:grid-cols-[2fr_1.2fr_1fr_1fr_0.7fr_1fr_1.5fr] xl:gap-4 xl:border-b xl:border-stone-700 xl:px-5 xl:py-3">
+                        <span className="text-sm font-medium text-stone-400">Movie</span>
+                        <span className="text-sm font-medium text-stone-400">Date</span>
+                        <span className="text-sm font-medium text-stone-400">Start</span>
+                        <span className="text-sm font-medium text-stone-400">End</span>
+                        <span className="text-sm font-medium text-stone-400">Room</span>
+                        <span className="text-sm font-medium text-stone-400">Price</span>
+                        <span className="text-sm font-medium text-stone-400">Seats</span>
+                    </div>
                     {shows.map((show) => (
-                        <article
-                            key={show._id}
-                            className="border border-stone-800 bg-stone-900 p-5"
-                        >
-                            <h3 className="font-serif text-xl text-amber-200">
-                                {show.movie.title}
-                            </h3>
+                        <div key={show._id}>
+                            <article
+                                className="border border-stone-800 bg-stone-900 p-5 xl:hidden"
+                            >
+                                <h3 className="font-serif text-xl text-amber-200">
+                                    {show.movie.title}
+                                </h3>
 
-                            <p className="mt-2 text-sm text-stone-300">
-                                Start: {new Date(show.startTime).toLocaleString('sv-SE')}
-                            </p>
+                                <p className="mt-2 text-sm text-stone-300">
+                                    Start: {new Date(show.startTime).toLocaleString('sv-SE')}
+                                </p>
 
-                            <p className="text-sm text-stone-300">
-                                End: {new Date(show.endTime).toLocaleString('sv-SE')}
-                            </p>
+                                <p className="text-sm text-stone-300">
+                                    End: {new Date(show.endTime).toLocaleString('sv-SE')}
+                                </p>
 
-                            <p className="mt-2 text-sm text-stone-400">
-                                Room: {show.roomNumber}
-                            </p>
+                                <p className="mt-2 text-sm text-stone-400">
+                                    Room: {show.roomNumber}
+                                </p>
 
-                            <p className="text-sm text-stone-400">
-                                Price per seat: {show.pricePerSeat} kr
-                            </p>
+                                <p className="text-sm text-stone-400">
+                                    Price per seat: {show.pricePerSeat} kr
+                                </p>
 
-                            <p className="mt-2 text-sm text-stone-400">
-                                Available seats: {show.availableSeats.length}
-                            </p>
+                                <p className="mt-2 text-sm text-stone-400">
+                                    Available seats: {show.availableSeats.length}
+                                </p>
 
-                            <p className="text-sm text-stone-400">
-                                Booked seats: {show.bookedSeats.length}
-                            </p>
-                        </article>
+                                <p className="text-sm text-stone-400">
+                                    Booked seats: {show.bookedSeats.length}
+                                </p>
+                            </article>
+
+                            <div className="hidden xl:grid xl:grid-cols-[2fr_1.2fr_1fr_1fr_0.7fr_1fr_1.5fr] xl:items-center xl:gap-4 xl:border-b xl:border-stone-800 xl:bg-stone-900 xl:px-5 xl:py-4">
+                                <span className="font-serif text-lg text-amber-200">
+                                    {show.movie.title}
+                                </span>
+
+                                <span className="text-sm text-stone-300">
+                                    {new Date(show.startTime).toLocaleDateString('sv-SE')}
+                                </span>
+
+                                <span className="text-sm text-stone-300">
+                                    {new Date(show.startTime).toLocaleTimeString('sv-SE', {
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                    })}
+                                </span>
+
+                                <span className="text-sm text-stone-300">
+                                    {new Date(show.endTime).toLocaleTimeString('sv-SE', {
+                                        hour: '2-digit',
+                                        minute: '2-digit',
+                                    })}
+                                </span>
+
+                                <span className="text-sm text-stone-400">{show.roomNumber}</span>
+
+                                <span className="text-sm text-stone-400">
+                                    {show.pricePerSeat} kr
+                                </span>
+
+                                <span className="text-sm text-stone-400">
+                                    {show.availableSeats.length} available · {show.bookedSeats.length} booked
+                                </span>
+                            </div>
+                        </div>
                     ))}
                 </div>
             )}

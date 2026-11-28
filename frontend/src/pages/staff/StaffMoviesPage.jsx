@@ -171,13 +171,13 @@ function StaffMoviesPage() {
 
     return (
         <StaffLayout>
-            <h2 className="mb-6 font-serif text-3xl text-amber-200">
+            <h2 className="mb-6 font-serif text-3xl text-amber-200 text-center md:text-left">
                 Manage Movies
             </h2>
 
             <button
                 onClick={() => setShowForm(!showForm)}
-                className="mb-6 border border-[#b6172c]/40 bg-[#b6172c]/20 px-4 py-2 text-sm text-stone-200 transition hover:bg-[#b6172c]/30"
+                className="mx-auto mb-6 block border border-[#b6172c]/40 bg-[#b6172c]/20 px-4 py-2 text-sm text-stone-200 transition hover:bg-[#b6172c]/30 md:mx-0"
             >
                 {showForm ? 'Close form' : 'Add movie'}
             </button>
@@ -334,37 +334,68 @@ function StaffMoviesPage() {
                         Number of movies: {movies.length}
                     </p>
 
+                    <div className="hidden xl:grid xl:grid-cols-[2fr_0.7fr_1.5fr_1.5fr_1.2fr] xl:gap-4 xl:border-b xl:border-stone-700 xl:px-5 xl:py-3">
+                        <span className="text-sm font-medium text-stone-400">Film</span>
+                        <span className="text-sm font-medium text-stone-400">Year</span>
+                        <span className="text-sm font-medium text-stone-400">Director</span>
+                        <span className="text-sm font-medium text-stone-400">Genres</span>
+                        <span className="text-sm font-medium text-stone-400">Actions</span>
+                    </div>
+
                     {movies.map((movie) => (
-                        <article
-                            key={movie._id}
-                            className="border border-stone-800 bg-[#b6172c]/10 p-5"
-                        >
-                            <h3 className="font-serif text-xl text-amber-100">
-                                {movie.title}
-                            </h3>
-
-                            <p className="mt-1 text-sm text-stone-400">
-                                {movie.year} · {movie.director}
-                            </p>
-
-                            <p className="mt-2 text-sm text-stone-300">
-                                {movie.genres.join(', ')}
-                            </p>
-
-                            <button
-                                onClick={() => handleEditMovie(movie)}
-                                className="mt-3 mr-2 border border-stone-700 bg-stone-900 px-3 py-1 text-sm text-stone-300 transition hover:border-amber-200/50 hover:bg-stone-800"
+                        <div key={movie._id}>
+                            <article
+                                className="border border-stone-800 bg-[#b6172c]/10 p-5 xl:hidden"
                             >
-                                Edit
-                            </button>
+                                <h3 className="font-serif text-xl text-amber-100">
+                                    {movie.title}
+                                </h3>
 
-                            <button
-                                onClick={() => handleDeleteMovie(movie._id)}
-                                className="mt-3 border border-stone-700 bg-stone-900 px-3 py-1 text-sm text-stone-300 transition hover:border-[#b6172c]/50 hover:bg-[#b6172c]/20"
-                            >
-                                Delete
-                            </button>
-                        </article>
+                                <p className="mt-1 text-sm text-stone-400">
+                                    {movie.year} · {movie.director}
+                                </p>
+
+                                <p className="mt-2 text-sm text-stone-300">
+                                    {movie.genres.join(', ')}
+                                </p>
+
+                                <button
+                                    onClick={() => handleEditMovie(movie)}
+                                    className="mt-3 mr-2 border border-stone-700 bg-stone-900 px-3 py-1 text-sm text-stone-300 transition hover:border-amber-200/50 hover:bg-stone-800"
+                                >
+                                    Edit
+                                </button>
+
+                                <button
+                                    onClick={() => handleDeleteMovie(movie._id)}
+                                    className="mt-3 border border-stone-700 bg-stone-900 px-3 py-1 text-sm text-stone-300 transition hover:border-[#b6172c]/50 hover:bg-[#b6172c]/20"
+                                >
+                                    Delete
+                                </button>
+                            </article>
+                            <div className="hidden xl:grid xl:grid-cols-[2fr_0.7fr_1.5fr_1.5fr_1.2fr] xl:items-center xl:gap-4 xl:border-b xl:border-stone-800 bg-[#b6172c]/10 xl:px-5 xl:py-4">
+                                <span className="font-serif text-lg text-amber-100">{movie.title}</span>
+                                <span className="text-sm text-stone-400">{movie.year}</span>
+                                <span className="text-sm text-stone-400">{movie.director}</span>
+                                <span className="text-sm text-stone-300">{movie.genres.join(', ')}</span>
+
+                                <div className="flex gap-2">
+                                    <button
+                                        onClick={() => handleEditMovie(movie)}
+                                        className="border border-stone-700 bg-stone-900 px-3 py-1 text-sm text-stone-300 transition hover:border-amber-200/50 hover:bg-stone-800"
+                                    >
+                                        Edit
+                                    </button>
+
+                                    <button
+                                        onClick={() => handleDeleteMovie(movie._id)}
+                                        className="border border-stone-700 bg-stone-900 px-3 py-1 text-sm text-stone-300 transition hover:border-[#b6172c]/50 hover:bg-[#b6172c]/20"
+                                    >
+                                        Delete
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
                     ))}
                 </div>
             )}
