@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useAuth } from '../../context/AuthContext';
-import { useNavigate } from 'react-router-dom';
+import { useNavigate, Link } from 'react-router-dom';
 
 function StaffLoginPage() {
 
@@ -44,7 +44,7 @@ function StaffLoginPage() {
     };
 
     return (
-        <div className="min-h-screen flex items-center justify-center bg-stone-950 px-4">
+        <div className="min-h-screen flex flex-col items-center justify-center bg-stone-950 px-4">
             <div className="w-full max-w-md border border-stone-700 bg-stone-900 p-8">
                 <h1 className="mb-2 text-center font-serif text-3xl text-amber-200">
                     Staff login
@@ -97,6 +97,14 @@ function StaffLoginPage() {
                     Cinema Booking – Staff Area
                 </p>
             </div>
+
+            <Link
+                to="/"
+                className="mt-6 text-sm text-stone-400 transition hover:text-amber-200"
+            >
+                ← Back to cinema
+            </Link>
+
         </div>
     );
 }

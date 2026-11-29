@@ -1,3 +1,5 @@
+[← Back to project overview](README.md)
+
 # Starta projektet
 
 Det är tre delar som ska startas:
