@@ -70,6 +70,97 @@ export async function handleGetUsers(req, res) {
     }
 }
 
+// skapar en ny användare (endast för admin)
+export async function handleCreateUser(req, res) {
+    try {
+        const { username, password, role } = req.body;
+
+        if (!username || !password || !role) {
+            return res.status(400).json({
+                message: 'Username, password and role are required.',
+            });
+        }
+
+        if (!['admin', 'cashier'].includes(role)) {
+            return res.status(400).json({
+                message: 'Invalid user role.',
+            });
+        }
+
+        const existingUser = await User.findOne({ username });
+
+        if (existingUser) {
+            return res.status(409).json({
+                message: 'Username already exists.',
+            });
+        }
+
+        const hashedPassword = await bcrypt.hash(password, 10);
+
+        const newUser = await User.create({
+            username,
+            password: hashedPassword,
+            role,
+        });
+
+        res.status(201).json({
+            _id: newUser._id,
+            username: newUser.username,
+            role: newUser.role,
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Could not create user.',
+        });
+    }
+}
+
+// tar bort en användare (endast för admin)
+export async function handleDeleteUser(req, res) {
+    try {
+        const userId = req.params.id;
+
+        // Kontrollera att användaren finns
+        const userToDelete = await User.findById(userId);
+
+        if (!userToDelete) {
+            return res.status(404).json({
+                message: 'User not found.',
+            });
+        }
+
+        // Admin får inte ta bort sitt eget konto
+        if (userToDelete._id.toString() === req.user.userId) {
+            return res.status(400).json({
+                message: 'You cannot delete your own account.',
+            });
+        }
+
+        // Kontrollera att det finns minst en annan admin kvar
+        if (userToDelete.role === 'admin') {
+            const adminCount = await User.countDocuments({ role: 'admin' });
+
+            if (adminCount <= 1) {
+                return res.status(400).json({
+                    message: 'The last admin cannot be deleted.',
+                });
+            }
+        }
+
+        await User.findByIdAndDelete(userId);
+
+        res.json({
+            message: 'User deleted successfully.',
+        });
+
+    } catch (error) {
+        res.status(500).json({
+            message: 'Could not delete user.',
+        });
+    }
+}
+
 // kontrollerar token vid anrop till skyddade routes
 export function authenticateToken(req, res, next) {
     const authHeader = req.headers.authorization;
