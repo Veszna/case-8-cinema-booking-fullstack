@@ -120,13 +120,13 @@
     "pricePerSeat": 140
   },
   {
-    "movieTitle": "My Last Year as a Loser",
+    "movieTitle": "Orchestra",
     "startTime": "2026-12-09T18:30:00+01:00",
     "roomNumber": 2,
     "pricePerSeat": 130
   },
   {
-    "movieTitle": "My Last Year as a Loser",
+    "movieTitle": "Orchestra",
     "startTime": "2026-12-26T17:30:00+01:00",
     "roomNumber": 1,
     "pricePerSeat": 130
@@ -168,13 +168,13 @@
     "pricePerSeat": 130
   },
   {
-    "movieTitle": "My Neighbor Totoro",
+    "movieTitle": "Hugo",
     "startTime": "2026-12-13T14:00:00+01:00",
     "roomNumber": 1,
     "pricePerSeat": 110
   },
   {
-    "movieTitle": "My Neighbor Totoro",
+    "movieTitle": "Hugo",
     "startTime": "2026-12-28T15:00:00+01:00",
     "roomNumber": 2,
     "pricePerSeat": 110
@@ -192,13 +192,13 @@
     "pricePerSeat": 135
   },
   {
-    "movieTitle": "The Straight Story",
+    "movieTitle": "Lion",
     "startTime": "2026-12-14T18:00:00+01:00",
     "roomNumber": 1,
     "pricePerSeat": 125
   },
   {
-    "movieTitle": "The Straight Story",
+    "movieTitle": "Lion",
     "startTime": "2026-12-29T20:30:00+01:00",
     "roomNumber": 2,
     "pricePerSeat": 125
@@ -228,13 +228,13 @@
     "pricePerSeat": 140
   },
   {
-    "movieTitle": "The Secret Life of Walter Mitty",
+    "movieTitle": "Hamnet",
     "startTime": "2026-12-16T18:30:00+01:00",
     "roomNumber": 2,
     "pricePerSeat": 135
   },
   {
-    "movieTitle": "The Secret Life of Walter Mitty",
+    "movieTitle": "Hamnet",
     "startTime": "2026-12-31T15:00:00+01:00",
     "roomNumber": 1,
     "pricePerSeat": 145

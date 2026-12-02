@@ -9,7 +9,12 @@
   },
   "scripts": {
     "start": "node server.js",
-    "dev": "nodemon server.js"
+    "dev": "nodemon server.js",
+    "seed:admin": "node script/adminSeed.js",
+    "seed:cashier": "node script/cashierSeed.js",
+    "seed:movies": "node script/movieSeed.js",
+    "seed:shows": "node script/showSeed.js",
+    "seed": "npm run seed:admin && npm run seed:cashier && npm run seed:movies && npm run seed:shows"
   },
   "dependencies": {
     "bcrypt": "^6.0.0",
