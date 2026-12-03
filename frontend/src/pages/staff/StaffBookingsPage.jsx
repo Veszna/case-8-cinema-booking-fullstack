@@ -26,8 +26,7 @@ function StaffBookingsPage() {
                 }
 
                 const data = await response.json();
-                setBookings(data);
-                console.log('Bookings:', JSON.stringify(data, null, 2));
+                setBookings(data);                
             } catch (error) {
                 setError(error.message);
             } finally {

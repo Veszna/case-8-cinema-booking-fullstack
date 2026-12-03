@@ -58,6 +58,13 @@ export const updateBooking = async (req, res) => {
             });
         }
 
+        // Kontrollera att visningen inte redan har börjat
+        if (show.startTime <= new Date()) {
+            return res.status(400).json({
+                message: 'Cannot update booking because the show has already started.',
+            });
+        }
+
         // Hämta de nya uppgifterna
         const { customerEmail, selectedSeats } = req.body;
 
@@ -151,7 +158,7 @@ export const updateBooking = async (req, res) => {
                 });
             }
         }
-        
+
         // Uppdatera bokningen
         booking.customerEmail = customerEmail;
 

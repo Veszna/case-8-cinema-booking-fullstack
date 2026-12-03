@@ -1,5 +1,5 @@
-
 import Show from '../models/Show.js';
+import Booking from '../models/Booking.js';
 
 export async function getAllShows(req, res) {
   try {
@@ -71,13 +71,25 @@ export async function updateShow(req, res) {
 
 export async function deleteShow(req, res) {
   try {
-    const deletedShow = await Show.findByIdAndDelete(req.params.id);
+    const show = await Show.findById(req.params.id);
 
-    if (!deletedShow) {
+    if (!show) {
       return res.status(404).json({
         message: 'Show not found.',
       });
     }
+
+    const existingBooking = await Booking.findOne({
+      show: req.params.id,
+    });
+
+    if (existingBooking) {
+      return res.status(400).json({
+        message: 'Cannot delete show because bookings exist.',
+      });
+    }
+
+    await Show.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
       message: 'Show deleted successfully.',

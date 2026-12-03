@@ -1,4 +1,5 @@
 import Movie from '../models/Movie.js';
+import Show from '../models/Show.js';
 
 export async function getAllMovies(req, res) {
   try {
@@ -65,13 +66,21 @@ export async function updateMovie(req, res) {
 
 export async function deleteMovie(req, res) {
   try {
-    const deletedMovie = await Movie.findByIdAndDelete(req.params.id);
+    const movie = await Movie.findById(req.params.id);
 
-    if (!deletedMovie) {
+    if (!movie) {
       return res.status(404).json({
         message: 'Movie not found.',
       });
     }
+
+    if (existingShow) {
+      return res.status(400).json({
+        message: 'Cannot delete movie because shows exist.',
+      });
+    }
+
+    await Movie.findByIdAndDelete(req.params.id);
 
     res.status(200).json({
       message: 'Movie deleted successfully.',
