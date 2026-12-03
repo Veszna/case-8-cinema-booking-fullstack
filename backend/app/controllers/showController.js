@@ -34,13 +34,93 @@ export async function getShowById(req, res) {
 
 export async function createShow(req, res) {
   try {
-    const newShow = await Show.create(req.body);
+    const {
+      movie,
+      startTime,
+      endTime,
+      roomNumber,
+      availableSeats,
+      pricePerSeat,
+    } = req.body;
+
+    // Kontrollera att obligatoriska uppgifter finns
+    if (
+      !movie ||
+      !startTime ||
+      !endTime ||
+      !roomNumber ||
+      !Array.isArray(availableSeats) ||
+      pricePerSeat === undefined
+    ) {
+      return res.status(400).json({
+        message: 'All show details are required.',
+      });
+    }
+
+    // Kontrollera att datumen är giltiga
+    const validStartTime = new Date(startTime);
+    const validEndTime = new Date(endTime);
+
+    if (
+      Number.isNaN(validStartTime.getTime()) ||
+      Number.isNaN(validEndTime.getTime())
+    ) {
+      return res.status(400).json({
+        message: 'Start time and end time must be valid dates.',
+      });
+    }
+
+    // Kontrollera att visningen ligger i framtiden
+    if (validStartTime <= new Date()) {
+      return res.status(400).json({
+        message: 'Show start time must be in the future.',
+      });
+    }
+
+    // Kontrollera att sluttiden ligger efter starttiden
+    if (validEndTime <= validStartTime) {
+      return res.status(400).json({
+        message: 'Show end time must be after start time.',
+      });
+    }
+
+    // Kontrollera att rumsnummer och pris är giltiga
+    if (
+      !Number.isInteger(Number(roomNumber)) ||
+      Number(roomNumber) <= 0 ||
+      !Number.isFinite(Number(pricePerSeat)) ||
+      Number(pricePerSeat) <= 0
+    ) {
+      return res.status(400).json({
+        message: 'Room number and ticket price must be valid positive numbers.',
+      });
+    }
+
+    // Kontrollera att filmen finns
+    const existingMovie = await Movie.findById(movie);
+
+    if (!existingMovie) {
+      return res.status(404).json({
+        message: 'Movie not found.',
+      });
+    }
+
+    const newShow = await Show.create({
+      movie,
+      startTime,
+      endTime,
+      roomNumber,
+      availableSeats,
+      bookedSeats: [],
+      pricePerSeat,
+    });
+
     const populatedShow = await Show.findById(newShow._id).populate('movie');
 
     res.status(201).json(populatedShow);
   } catch (error) {
-    res.status(500).json({
-      message: 'Could not create show.',
+    res.status(400).json({
+      message: error.message || 'Could not create show.',
     });
   }
 }
