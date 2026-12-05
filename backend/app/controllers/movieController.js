@@ -74,6 +74,8 @@ export async function deleteMovie(req, res) {
       });
     }
 
+    const existingShow = await Show.findOne({ movie: req.params.id });
+    
     if (existingShow) {
       return res.status(400).json({
         message: 'Cannot delete movie because shows exist.',

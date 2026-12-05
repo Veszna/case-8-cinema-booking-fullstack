@@ -1,6 +1,11 @@
 import Booking from '../models/Booking.js';
 import Show from '../models/Show.js';
 
+const isValidEmail = (email) => {
+    return typeof email === 'string' &&
+        /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email.trim());
+};
+
 // Hämta alla bokningar med deras visningar
 export const getAllBookings = async (req, res) => {
     try {
@@ -74,9 +79,9 @@ export const updateBooking = async (req, res) => {
             });
         }
 
-        if (!customerEmail || !customerEmail.trim()) {
+        if (!isValidEmail(customerEmail)) {
             return res.status(400).json({
-                message: 'Customer email is required.',
+                message: 'A valid customer email is required.',
             });
         }
 
@@ -238,9 +243,9 @@ export const createBooking = async (req, res) => {
             });
         }
 
-        if (!customerEmail || !customerEmail.trim()) {
+        if (!isValidEmail(customerEmail)) {
             return res.status(400).json({
-                message: 'Customer email is required.',
+                message: 'A valid customer email is required.',
             });
         }
 

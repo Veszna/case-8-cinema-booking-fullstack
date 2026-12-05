@@ -38,6 +38,11 @@
                 "tags": [
                     "Movies"
                 ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
                 "requestBody": {
                     "required": true,
                     "content": {
@@ -58,6 +63,12 @@
                                 }
                             }
                         }
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
                     },
                     "500": {
                         "description": "Server error."
@@ -108,6 +119,11 @@
                 "tags": [
                     "Movies"
                 ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
                 "parameters": [
                     {
                         "name": "id",
@@ -124,7 +140,7 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/MovieInput"
+                                "$ref": "#/components/schemas/MovieUpdateInput"
                             }
                         }
                     }
@@ -140,6 +156,12 @@
                             }
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
+                    },
                     "404": {
                         "description": "Movie not found."
                     },
@@ -153,6 +175,11 @@
                 "description": "Delete a movie from the database.",
                 "tags": [
                     "Movies"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
                 ],
                 "parameters": [
                     {
@@ -181,6 +208,15 @@
                                 }
                             }
                         }
+                    },
+                    "400": {
+                        "description": "Cannot delete movie because shows exist."
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
                     },
                     "404": {
                         "description": "Movie not found."
@@ -214,6 +250,52 @@
                     },
                     "500": {
                         "description": "Server error."
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new show",
+                "description": "Add a new show to the database.",
+                "tags": [
+                    "Shows"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "$ref": "#/components/schemas/ShowInput"
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "Show created successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/Show"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Invalid show data."
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
+                    },
+                    "404": {
+                        "description": "Movie not found."
                     }
                 }
             }
@@ -255,43 +337,16 @@
                     }
                 }
             },
-            "post": {
-                "summary": "Create a new show",
-                "description": "Add a new show to the database.",
+            "put": {
+                "summary": "Update a show",
+                "description": "Update one or more properties of an existing show. Admin access required.",
                 "tags": [
                     "Shows"
                 ],
-                "requestBody": {
-                    "required": true,
-                    "content": {
-                        "application/json": {
-                            "schema": {
-                                "$ref": "#/components/schemas/ShowInput"
-                            }
-                        }
+                "security": [
+                    {
+                        "bearerAuth": []
                     }
-                },
-                "responses": {
-                    "201": {
-                        "description": "Show created successfully.",
-                        "content": {
-                            "application/json": {
-                                "schema": {
-                                    "$ref": "#/components/schemas/Show"
-                                }
-                            }
-                        }
-                    },
-                    "500": {
-                        "description": "Server error."
-                    }
-                }
-            },
-            "put": {
-                "summary": "Update a show",
-                "description": "Update an existing show in the database.",
-                "tags": [
-                    "Shows"
                 ],
                 "parameters": [
                     {
@@ -309,7 +364,7 @@
                     "content": {
                         "application/json": {
                             "schema": {
-                                "$ref": "#/components/schemas/ShowInput"
+                                "$ref": "#/components/schemas/ShowUpdateInput"
                             }
                         }
                     }
@@ -325,6 +380,12 @@
                             }
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
+                    },
                     "404": {
                         "description": "Show not found."
                     },
@@ -338,6 +399,11 @@
                 "description": "Delete a show from the database.",
                 "tags": [
                     "Shows"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
                 ],
                 "parameters": [
                     {
@@ -367,8 +433,55 @@
                             }
                         }
                     },
+                    "400": {
+                        "description": "Cannot delete show because bookings exist."
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
+                    },
                     "404": {
                         "description": "Show not found."
+                    },
+                    "500": {
+                        "description": "Server error."
+                    }
+                }
+            }
+        },
+        "/api/shows/movie/{movieId}": {
+            "get": {
+                "summary": "Get shows by movie",
+                "description": "Retrieve all shows for a specific movie.",
+                "tags": [
+                    "Shows"
+                ],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "movieId",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The ID of the movie."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A list of shows for the movie.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/Show"
+                                    }
+                                }
+                            }
+                        }
                     },
                     "500": {
                         "description": "Server error."
@@ -379,12 +492,18 @@
         "/api/bookings": {
             "get": {
                 "summary": "Get all bookings",
+                "description": "Retrieve all bookings from the database. Admin or cashier access required.",
                 "tags": [
                     "Bookings"
                 ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
                 "responses": {
                     "200": {
-                        "description": "List of all bookings.",
+                        "description": "A list of all bookings.",
                         "content": {
                             "application/json": {
                                 "schema": {
@@ -395,6 +514,12 @@
                                 }
                             }
                         }
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. You do not have permission to access this resource."
                     },
                     "500": {
                         "description": "Server error."
@@ -429,7 +554,7 @@
                         }
                     },
                     "400": {
-                        "description": "Invalid booking data or one or more selected seats are not available."
+                        "description": "Invalid booking data, duplicate seats, or one or more selected seats are not available."
                     },
                     "500": {
                         "description": "Server error."
@@ -440,9 +565,14 @@
         "/api/bookings/{id}": {
             "get": {
                 "summary": "Get a booking by ID",
-                "description": "Retrieve a specific booking from the database.",
+                "description": "Retrieve a specific booking from the database. Admin or cashier access required.",
                 "tags": [
                     "Bookings"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
                 ],
                 "parameters": [
                     {
@@ -466,6 +596,12 @@
                             }
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. You do not have permission to access this resource."
+                    },
                     "404": {
                         "description": "Booking not found."
                     },
@@ -476,9 +612,14 @@
             },
             "put": {
                 "summary": "Update a booking",
-                "description": "Update the customer email or selected seats of an existing booking.",
+                "description": "Update the customer email or selected seats of an existing booking. Admin or cashier access required.",
                 "tags": [
                     "Bookings"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
                 ],
                 "parameters": [
                     {
@@ -513,10 +654,16 @@
                         }
                     },
                     "400": {
-                        "description": "Invalid booking data or one or more selected seats are not available."
+                        "description": "Invalid booking data, empty seat selection, duplicate seats, show has already started, or one or more selected seats are not available."
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. You do not have permission to access this resource."
                     },
                     "404": {
-                        "description": "Booking not found."
+                        "description": "Booking or show not found."
                     },
                     "500": {
                         "description": "Server error."
@@ -525,9 +672,14 @@
             },
             "delete": {
                 "summary": "Delete a booking",
-                "description": "Delete a booking and release its reserved seats.",
+                "description": "Delete a booking and release its reserved seats. Admin or cashier access required.",
                 "tags": [
                     "Bookings"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
                 ],
                 "parameters": [
                     {
@@ -557,17 +709,243 @@
                             }
                         }
                     },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. You do not have permission to access this resource."
+                    },
                     "404": {
-                        "description": "Booking not found."
+                        "description": "Booking or show not found."
                     },
                     "500": {
                         "description": "Server error."
                     }
                 }
             }
+        },
+        "/api/users/login": {
+            "post": {
+                "summary": "Log in a user",
+                "description": "Authenticate a user and return a JWT token.",
+                "tags": [
+                    "Users"
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "username",
+                                    "password"
+                                ],
+                                "properties": {
+                                    "username": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password"
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "200": {
+                        "description": "Login successful.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/LoginResponse"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Username or password is missing."
+                    },
+                    "401": {
+                        "description": "Invalid username or password."
+                    },
+                    "500": {
+                        "description": "Could not log in."
+                    }
+                }
+            }
+        },
+        "/api/users": {
+            "get": {
+                "summary": "Get all users",
+                "description": "Retrieve all users. Admin access required.",
+                "tags": [
+                    "Users"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "A list of users.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "type": "array",
+                                    "items": {
+                                        "$ref": "#/components/schemas/User"
+                                    }
+                                }
+                            }
+                        }
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
+                    },
+                    "500": {
+                        "description": "Could not retrieve users."
+                    }
+                }
+            },
+            "post": {
+                "summary": "Create a new user",
+                "description": "Create a new admin or cashier account. Admin access required.",
+                "tags": [
+                    "Users"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "requestBody": {
+                    "required": true,
+                    "content": {
+                        "application/json": {
+                            "schema": {
+                                "type": "object",
+                                "required": [
+                                    "username",
+                                    "password",
+                                    "role"
+                                ],
+                                "properties": {
+                                    "username": {
+                                        "type": "string"
+                                    },
+                                    "password": {
+                                        "type": "string",
+                                        "format": "password"
+                                    },
+                                    "role": {
+                                        "type": "string",
+                                        "enum": [
+                                            "admin",
+                                            "cashier"
+                                        ]
+                                    }
+                                }
+                            }
+                        }
+                    }
+                },
+                "responses": {
+                    "201": {
+                        "description": "User created successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserCreated"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Missing required fields or invalid role."
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
+                    },
+                    "409": {
+                        "description": "Username already exists."
+                    },
+                    "500": {
+                        "description": "Could not create user."
+                    }
+                }
+            }
+        },
+        "/api/users/{id}": {
+            "delete": {
+                "summary": "Delete a user",
+                "description": "Delete a user account. Admin access required.",
+                "tags": [
+                    "Users"
+                ],
+                "security": [
+                    {
+                        "bearerAuth": []
+                    }
+                ],
+                "parameters": [
+                    {
+                        "in": "path",
+                        "name": "id",
+                        "required": true,
+                        "schema": {
+                            "type": "string"
+                        },
+                        "description": "The ID of the user to delete."
+                    }
+                ],
+                "responses": {
+                    "200": {
+                        "description": "User deleted successfully.",
+                        "content": {
+                            "application/json": {
+                                "schema": {
+                                    "$ref": "#/components/schemas/UserDeleted"
+                                }
+                            }
+                        }
+                    },
+                    "400": {
+                        "description": "Cannot delete your own account or the last admin account."
+                    },
+                    "401": {
+                        "description": "Unauthorized. A valid authentication token is required."
+                    },
+                    "403": {
+                        "description": "Forbidden. Admin access required."
+                    },
+                    "404": {
+                        "description": "User not found."
+                    },
+                    "500": {
+                        "description": "Could not delete user."
+                    }
+                }
+            }
         }
     },
     "components": {
+        "securitySchemes": {
+            "bearerAuth": {
+                "type": "http",
+                "scheme": "bearer",
+                "bearerFormat": "JWT"
+            }
+        },
         "schemas": {
             "MovieInput": {
                 "type": "object",
@@ -600,7 +978,8 @@
                         "type": "array",
                         "items": {
                             "type": "string"
-                        }
+                        },
+                        "default": []
                     },
                     "country": {
                         "type": "string"
@@ -615,7 +994,54 @@
                         "type": "string"
                     },
                     "featured": {
-                        "type": "boolean"
+                        "type": "boolean",
+                        "default": false
+                    }
+                }
+            },
+            "MovieUpdateInput": {
+                "type": "object",
+                "properties": {
+                    "id": {
+                        "type": "integer"
+                    },
+                    "title": {
+                        "type": "string"
+                    },
+                    "originalTitle": {
+                        "type": "string"
+                    },
+                    "year": {
+                        "type": "integer"
+                    },
+                    "director": {
+                        "type": "string"
+                    },
+                    "durationMinutes": {
+                        "type": "integer"
+                    },
+                    "genres": {
+                        "type": "array",
+                        "items": {
+                            "type": "string"
+                        },
+                        "default": []
+                    },
+                    "country": {
+                        "type": "string"
+                    },
+                    "ageLimit": {
+                        "type": "integer"
+                    },
+                    "description": {
+                        "type": "string"
+                    },
+                    "posterUrl": {
+                        "type": "string"
+                    },
+                    "featured": {
+                        "type": "boolean",
+                        "default": false
                     }
                 }
             },
@@ -654,8 +1080,66 @@
                     "startTime",
                     "endTime",
                     "roomNumber",
+                    "availableSeats",
                     "pricePerSeat"
                 ],
+                "properties": {
+                    "movie": {
+                        "type": "string",
+                        "description": "The MongoDB ID of the movie."
+                    },
+                    "startTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "The show must start in the future."
+                    },
+                    "endTime": {
+                        "type": "string",
+                        "format": "date-time",
+                        "description": "The show must end after its start time."
+                    },
+                    "roomNumber": {
+                        "type": "integer",
+                        "minimum": 1
+                    },
+                    "availableSeats": {
+                        "type": "array",
+                        "minItems": 18,
+                        "maxItems": 18,
+                        "uniqueItems": true,
+                        "items": {
+                            "type": "string",
+                            "enum": [
+                                "A1",
+                                "A2",
+                                "A3",
+                                "A4",
+                                "A5",
+                                "A6",
+                                "A7",
+                                "A8",
+                                "A9",
+                                "B1",
+                                "B2",
+                                "B3",
+                                "B4",
+                                "B5",
+                                "B6",
+                                "B7",
+                                "B8",
+                                "B9"
+                            ]
+                        }
+                    },
+                    "pricePerSeat": {
+                        "type": "number",
+                        "exclusiveMinimum": true,
+                        "minimum": 0
+                    }
+                }
+            },
+            "ShowUpdateInput": {
+                "type": "object",
                 "properties": {
                     "movie": {
                         "type": "string",
@@ -670,18 +1154,33 @@
                         "format": "date-time"
                     },
                     "roomNumber": {
-                        "type": "integer"
+                        "type": "number"
                     },
                     "availableSeats": {
                         "type": "array",
+                        "uniqueItems": true,
                         "items": {
-                            "type": "string"
-                        }
-                    },
-                    "bookedSeats": {
-                        "type": "array",
-                        "items": {
-                            "type": "string"
+                            "type": "string",
+                            "enum": [
+                                "A1",
+                                "A2",
+                                "A3",
+                                "A4",
+                                "A5",
+                                "A6",
+                                "A7",
+                                "A8",
+                                "A9",
+                                "B1",
+                                "B2",
+                                "B3",
+                                "B4",
+                                "B5",
+                                "B6",
+                                "B7",
+                                "B8",
+                                "B9"
+                            ]
                         }
                     },
                     "pricePerSeat": {
@@ -697,6 +1196,8 @@
                     "startTime",
                     "endTime",
                     "roomNumber",
+                    "availableSeats",
+                    "bookedSeats",
                     "pricePerSeat",
                     "createdAt",
                     "updatedAt"
@@ -717,22 +1218,67 @@
                         "format": "date-time"
                     },
                     "roomNumber": {
-                        "type": "integer"
+                        "type": "integer",
+                        "minimum": 1
                     },
                     "availableSeats": {
                         "type": "array",
                         "items": {
-                            "type": "string"
-                        }
+                            "type": "string",
+                            "enum": [
+                                "A1",
+                                "A2",
+                                "A3",
+                                "A4",
+                                "A5",
+                                "A6",
+                                "A7",
+                                "A8",
+                                "A9",
+                                "B1",
+                                "B2",
+                                "B3",
+                                "B4",
+                                "B5",
+                                "B6",
+                                "B7",
+                                "B8",
+                                "B9"
+                            ]
+                        },
+                        "description": "Available seats. Together with bookedSeats, these must contain all 18 seats exactly once."
                     },
                     "bookedSeats": {
                         "type": "array",
                         "items": {
-                            "type": "string"
-                        }
+                            "type": "string",
+                            "enum": [
+                                "A1",
+                                "A2",
+                                "A3",
+                                "A4",
+                                "A5",
+                                "A6",
+                                "A7",
+                                "A8",
+                                "A9",
+                                "B1",
+                                "B2",
+                                "B3",
+                                "B4",
+                                "B5",
+                                "B6",
+                                "B7",
+                                "B8",
+                                "B9"
+                            ]
+                        },
+                        "description": "Booked seats. Together with availableSeats, these must contain all 18 seats exactly once."
                     },
                     "pricePerSeat": {
-                        "type": "number"
+                        "type": "number",
+                        "exclusiveMinimum": true,
+                        "minimum": 0
                     },
                     "createdAt": {
                         "type": "string",
@@ -764,15 +1310,16 @@
                         "type": "array",
                         "items": {
                             "type": "string"
-                        }
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
                     }
                 }
             },
             "BookingUpdateInput": {
                 "type": "object",
                 "required": [
-                    "customerEmail",
-                    "selectedSeats"
+                    "customerEmail"
                 ],
                 "properties": {
                     "customerEmail": {
@@ -783,7 +1330,9 @@
                         "type": "array",
                         "items": {
                             "type": "string"
-                        }
+                        },
+                        "minItems": 1,
+                        "uniqueItems": true
                     }
                 }
             },
@@ -840,6 +1389,99 @@
                     },
                     "booking": {
                         "$ref": "#/components/schemas/Booking"
+                    }
+                }
+            },
+            "User": {
+                "type": "object",
+                "required": [
+                    "_id",
+                    "username",
+                    "role",
+                    "createdAt",
+                    "updatedAt"
+                ],
+                "properties": {
+                    "_id": {
+                        "type": "string",
+                        "description": "Unique user ID."
+                    },
+                    "username": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "admin",
+                            "cashier"
+                        ]
+                    },
+                    "createdAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    },
+                    "updatedAt": {
+                        "type": "string",
+                        "format": "date-time"
+                    }
+                }
+            },
+            "UserCreated": {
+                "type": "object",
+                "required": [
+                    "_id",
+                    "username",
+                    "role"
+                ],
+                "properties": {
+                    "_id": {
+                        "type": "string"
+                    },
+                    "username": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "admin",
+                            "cashier"
+                        ]
+                    }
+                }
+            },
+            "UserDeleted": {
+                "type": "object",
+                "required": [
+                    "message"
+                ],
+                "properties": {
+                    "message": {
+                        "type": "string",
+                        "example": "User deleted successfully."
+                    }
+                }
+            },
+            "LoginResponse": {
+                "type": "object",
+                "required": [
+                    "username",
+                    "role",
+                    "token"
+                ],
+                "properties": {
+                    "username": {
+                        "type": "string"
+                    },
+                    "role": {
+                        "type": "string",
+                        "enum": [
+                            "admin",
+                            "cashier"
+                        ]
+                    },
+                    "token": {
+                        "type": "string",
+                        "description": "JWT authentication token."
                     }
                 }
             }

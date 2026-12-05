@@ -1,3 +1,4 @@
+import Movie from '../models/Movie.js';
 import Show from '../models/Show.js';
 import Booking from '../models/Booking.js';
 

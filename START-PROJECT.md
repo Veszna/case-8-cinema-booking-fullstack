@@ -56,9 +56,9 @@ You should see messages confirming that:
 The API server is now running.
 
 ### Step 5. Start the frontend
-Open a forth terminal.
+Open a third terminal.
 
-Terminal 4
+Terminal 3
 Run:
 `cd frontend`
 `npm run dev`
