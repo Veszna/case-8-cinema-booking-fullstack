@@ -146,6 +146,20 @@ Limelight is used for the cinema name and visual identity, complemented by tradi
 
 The filmstrip-inspired logo and related design details help create a consistent visual identity throughout the application. A subtle responsive starry background adds atmosphere without distracting from the content.
 
+## Screenshots
+
+### Movie Overview
+![Movie overview](screenshots/homepage.png)
+
+### Movie Details
+![Movie details](screenshots/movie-details.png)
+
+### Seat Selection
+![Seat selection](screenshots/seat-selection.png)
+
+### Staff Dashboard
+![Staff dashboard](screenshots/staff-dashboard.png)
+
 ## Learning Process
 
 This project has been an important part of my learning journey in web development. It is my first fullstack application, as well as my first React and Tailwind project. It is also the first project in which I deliberately used AI as part of my learning process.
