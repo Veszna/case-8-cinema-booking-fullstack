@@ -148,12 +148,16 @@ The filmstrip-inspired logo and related design details help create a consistent 
 
 ## Learning Process
 
-This project has been an important part of my learning journey in web development. It is my first fullstack application, and I have used AI as a learning and development tool throughout the process.
+This project has been an important part of my learning journey in web development. It is my first fullstack application, as well as my first React and Tailwind project. It is also the first project in which I deliberately used AI as part of my learning process.
 
-I approached the work step by step, using ChatGPT as a digital tutor and guide. Rather than simply asking for finished solutions, I asked for explanations, worked through smaller changes, tested the results and discussed problems along the way.
+During the education, we had a dedicated AI day which helped me understand that AI could be used as a learning and development tool. Before that, I had very little experience of using AI deliberately in this way. My brother had previously tried to convince me to use ChatGPT, but at the time I largely ignored the suggestion. Through searching the web, I had of course already encountered AI-generated answers without thinking very much about them as a separate technology.
 
-This approach helped me gradually understand concepts and technologies that were initially unfamiliar, including React, state management, routing, REST APIs, Node.js, Express, MongoDB, authentication and backend architecture.
+For this project, I decided to try a different approach. I used ChatGPT as a kind of digital tutor or guide throughout the development process.
 
-AI has provided guidance, explanations and troubleshooting support, while I have been involved in implementing, testing and adjusting the application, making design decisions and evaluating different solutions.
+I approached the work step by step. I asked for explanations, worked through smaller changes, tested the results and discussed problems along the way. This allowed me to gradually build an understanding of concepts and technologies that were initially unfamiliar.
+
+The project gave me the opportunity to explore both frontend and backend development, including React, Tailwind CSS, state management, routing, REST APIs, Node.js, Express, MongoDB, authentication and backend architecture.
+
+AI provided guidance, explanations and troubleshooting support, while I remained actively involved in implementing, testing and adjusting the application, making design decisions and evaluating different solutions.
 
 For me, this project has also been an opportunity to explore how AI can support learning and problem-solving without replacing the learning process itself.
